@@ -4,15 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Javiera | Portafolio creativo</title>
+  <meta name="description" content="Portfolio profesional de comunicación, marketing digital y creación de contenido.">
+  <title>Portfolio | Javiera</title>
 
   <style>
     :root {
-      --verde: #08736b;
-      --verde-oscuro: #064c46;
-      --dorado: #d5a52d;
-      --marfil: #f5f0e5;
-      --texto: #263b36;
+      --fondo: #fbf9f7;
+      --texto: #242222;
+      --secundario: #77716f;
+      --linea: rgba(202, 157, 157, 0.20);
+      --amarillo: #f6df70;
+      --rosa: #ef9bb5;
+      --azul: #83bce0;
+      --lila: #b9a0dc;
+      --verde: #c5dc73;
+      --naranja: #f49b58;
     }
 
     * {
@@ -22,409 +28,605 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Georgia, "Times New Roman", serif;
       color: var(--texto);
-      background:
-        radial-gradient(circle at 20% 20%, #16877a, transparent 35%),
-        linear-gradient(135deg, #07574f, #08736b 60%, #064b46);
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--fondo);
+      background-image:
+        linear-gradient(var(--linea) 1px, transparent 1px),
+        linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+      background-size: 36px 36px;
       overflow-x: hidden;
-      overflow-y: auto;
     }
 
-    .desktop {
-      min-height: 100vh;
-      padding: 25px 40px 85px;
+    .escritorio {
       position: relative;
+      min-height: 100vh;
+      padding: 34px 4vw 105px;
+      overflow: hidden;
     }
 
-    .topbar {
+    .encabezado {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 20px;
-      color: white;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      letter-spacing: 1px;
+      position: relative;
+      z-index: 2;
     }
 
-    .brand {
-      color: var(--dorado);
-      font-size: 22px;
-      font-weight: bold;
+    .marca {
+      font-size: 19px;
+      font-weight: 800;
       letter-spacing: 2px;
     }
 
-    .welcome {
-      margin-top: 48px;
-      color: white;
-      max-width: 900px;
+    .marca span {
+      color: #d47e9d;
     }
 
-    .welcome small {
-      color: #f2d78c;
-      letter-spacing: 3px;
-      font-family: Arial, sans-serif;
+    .etiqueta {
+      color: var(--secundario);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
-    .welcome h1 {
-      font-size: clamp(38px, 4vw, 60px);
-      line-height: 1.08;
-      font-weight: normal;
-      margin: 18px 0;
-      max-width: 850px;
-    }
-
-    .welcome p {
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
-      color: #e4eee9;
-      max-width: 620px;
-      margin-bottom: 0;
-    }
-
-    .folders {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      margin-top: 35px;
-      max-width: 900px;
-    }
-
-    .folder {
-      width: 105px;
-      min-height: 110px;
-      border: 0;
-      border-radius: 10px;
-      background: transparent;
-      color: white;
-      cursor: pointer;
-      font: inherit;
+    .bienvenida {
+      position: relative;
+      z-index: 1;
       text-align: center;
-      padding: 10px 5px;
-      transition: transform .2s, background .2s;
+      width: min(850px, 90%);
+      margin: 105px auto 0;
     }
 
-    .folder:hover {
-      transform: translateY(-6px);
-      background: #ffffff18;
-    }
-
-    .folder .symbol {
-      display: block;
-      font-size: 43px;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 5px 5px #003c36);
-    }
-
-    .folder span:last-child {
-      font-family: Arial, sans-serif;
+    .bienvenida .sobrelinea {
+      color: #9a8588;
       font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
     }
 
-    .note {
+    .bienvenida h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(58px, 10vw, 128px);
+      font-weight: normal;
+      font-style: italic;
+      letter-spacing: -6px;
+      line-height: 0.95;
+    }
+
+    .bienvenida h2 {
+      margin: 25px 0 12px;
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 400;
+      letter-spacing: -0.7px;
+    }
+
+    .bienvenida p {
+      color: var(--secundario);
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Nota adhesiva */
+
+    .nota {
       position: absolute;
-      right: 6%;
-      top: 38%;
-      width: 205px;
-      padding: 20px;
-      background: #f4e3a9;
-      color: #4a422b;
-      transform: rotate(3deg);
-      box-shadow: 0 12px 25px #003c3655;
-      font-family: Arial, sans-serif;
-      line-height: 1.5;
+      top: 115px;
+      left: 4vw;
+      width: 235px;
+      padding: 22px;
+      background: #fff0a9;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+      transform: rotate(-2deg);
+      z-index: 3;
     }
 
-    .note strong {
-      display: block;
-      margin-bottom: 10px;
-      font-family: Georgia, serif;
-      font-size: 19px;
-    }
-
-    .taskbar {
-      position: fixed;
-      z-index: 10;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      min-height: 55px;
-      padding: 10px 22px;
-      background: #063f3b;
-      border-top: 1px solid #d5a52d88;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      color: white;
-      font-family: Arial, sans-serif;
+    .nota h3 {
+      margin: 0 0 15px;
       font-size: 13px;
-    }
-
-    .taskbar .start {
-      color: var(--dorado);
-      font-weight: bold;
       letter-spacing: 1px;
     }
 
-    .window {
-      display: none;
-      position: fixed;
-      z-index: 20;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(600px, 90vw);
-      max-height: 75vh;
-      overflow: auto;
-      background: var(--marfil);
-      border: 2px solid var(--dorado);
-      box-shadow: 0 20px 60px #002e2a99;
+    .nota p {
+      margin: 10px 0;
+      font-size: 14px;
+      line-height: 1.4;
     }
 
-    .window-header {
+    .nota .hecho {
+      color: #8e8580;
+      text-decoration: line-through;
+    }
+
+    /* Carpetas */
+
+    .carpetas {
+      position: relative;
+      z-index: 2;
+      width: min(1050px, 94%);
+      margin: 85px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 42px 35px;
+      justify-items: center;
+    }
+
+    .carpeta {
+      border: 0;
+      background: transparent;
+      color: var(--texto);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-width: 115px;
+      padding: 8px;
+      font-size: 14px;
+      transition: transform .2s ease;
+    }
+
+    .carpeta:hover {
+      transform: translateY(-7px);
+    }
+
+    .icono-carpeta {
+      width: 68px;
+      height: 48px;
+      position: relative;
+      display: block;
+      background: var(--color);
+      border-radius: 5px 7px 9px 9px;
+      box-shadow: 0 5px 8px rgba(0,0,0,.10);
+    }
+
+    .icono-carpeta::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: -8px;
+      width: 29px;
+      height: 11px;
+      background: var(--color);
+      border-radius: 6px 6px 0 0;
+    }
+
+    .icono-carpeta::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,.42);
+      border-radius: 4px;
+    }
+
+    .carpeta small {
+      color: var(--secundario);
+      font-size: 11px;
+    }
+
+    /* Ventanas */
+
+    .fondo-ventana {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(35, 30, 30, .25);
+      backdrop-filter: blur(3px);
+    }
+
+    .fondo-ventana.abierta {
+      display: flex;
+    }
+
+    .ventana {
+      width: min(620px, 100%);
+      max-height: 80vh;
+      overflow: auto;
+      background: #fffdf9;
+      border: 2px solid #d9b84e;
+      box-shadow: 0 20px 55px rgba(0,0,0,.18);
+    }
+
+    .barra-ventana {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 13px 18px;
-      background: var(--verde-oscuro);
+      padding: 15px 19px;
+      background: #292626;
       color: white;
-      font-family: Arial, sans-serif;
+      font-size: 14px;
     }
 
-    .window-header button {
+    .cerrar {
       border: 0;
-      background: var(--dorado);
-      color: #263b36;
-      width: 27px;
-      height: 27px;
+      background: #f2cf64;
+      color: #292626;
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
       cursor: pointer;
-      font-weight: bold;
-      font-size: 18px;
     }
 
-    .window-content {
-      padding: 25px;
-      line-height: 1.7;
+    .contenido-ventana {
+      padding: 30px;
     }
 
-    .window-content h2 {
-      color: var(--verde-oscuro);
-      font-size: 28px;
+    .contenido-ventana h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
       font-weight: normal;
-      margin-top: 0;
+      margin: 0 0 18px;
     }
 
-    .window-content a {
-      color: var(--verde-oscuro);
+    .contenido-ventana p {
+      color: #625d59;
+      line-height: 1.8;
     }
 
-    @media (max-width: 900px) {
-      .note {
-        position: static;
-        margin-top: 25px;
-        width: min(100%, 280px);
-      }
-
-      .folders {
-        max-width: 100%;
-      }
+    .contenido-ventana .pendiente {
+      margin-top: 22px;
+      padding: 12px;
+      background: #f7f0e9;
+      font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      .desktop {
-        padding: 20px 18px 85px;
+    /* Barra inferior */
+
+    .barra-inferior {
+      position: fixed;
+      z-index: 5;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 15px;
+      background: rgba(255,255,255,.88);
+      border: 1px solid #eee6e3;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.10);
+      backdrop-filter: blur(10px);
+    }
+
+    .acceso {
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 15px;
+      cursor: pointer;
+      color: white;
+      font-size: 20px;
+      transition: transform .2s;
+    }
+
+    .acceso:hover {
+      transform: translateY(-4px);
+    }
+
+    .rosa { background: var(--rosa); }
+    .azul { background: var(--azul); }
+    .lila { background: var(--lila); }
+
+    .pie {
+      position: absolute;
+      bottom: 27px;
+      right: 4vw;
+      color: #938a86;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 760px) {
+      .escritorio {
+        padding: 25px 20px 110px;
       }
 
-      .topbar {
+      .encabezado {
         align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
       }
 
-      .welcome {
-        margin-top: 38px;
+      .etiqueta {
+        max-width: 145px;
+        text-align: right;
+        line-height: 1.5;
+        font-size: 10px;
       }
 
-      .welcome h1 {
-        font-size: 39px;
+      .nota {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: min(240px, 85%);
+        margin: 48px auto 0;
       }
 
-      .folders {
-        gap: 12px;
-        justify-content: center;
+      .bienvenida {
+        margin-top: 55px;
+        width: 100%;
       }
 
-      .folder {
-        width: 95px;
+      .bienvenida h1 {
+        letter-spacing: -3px;
       }
 
-      .taskbar {
-        font-size: 11px;
-        padding: 10px 12px;
+      .carpetas {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 12px;
+        margin-top: 55px;
+      }
+
+      .carpeta {
+        min-width: 100px;
+      }
+
+      .pie {
+        display: none;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .bienvenida h1 {
+        font-size: 54px;
+      }
+
+      .bienvenida h2 {
+        font-size: 19px;
       }
     }
   </style>
 </head>
 
 <body>
+  <main class="escritorio">
 
-  <main class="desktop">
-
-    <header class="topbar">
-      <div class="brand">JAVIERA.</div>
-      <div>MI ESPACIO CREATIVO · PORTAFOLIO</div>
+    <header class="encabezado">
+      <div class="marca">JAVIERA<span>.</span></div>
+      <div class="etiqueta">Mi espacio creativo · Portfolio</div>
     </header>
 
-    <section class="welcome">
-      <small>BIENVENIDA A MI ESCRITORIO DIGITAL</small>
+    <aside class="nota">
+      <h3>✦ MI TABLERO CREATIVO</h3>
+      <p class="hecho">Crear ideas con intención.</p>
+      <p class="hecho">Conectar marcas y personas.</p>
+      <p>Contar historias que importan.</p>
+    </aside>
 
-      <h1>
-        Ideas que conectan.<br>
-        Historias que comunican.
-      </h1>
-
+    <section class="bienvenida">
+      <div class="sobrelinea">Un espacio para crear y comunicar</div>
+      <h1>¡Hola!</h1>
+      <h2>¡Bienvenido/a a conocer mi portfolio!</h2>
       <p>
-        Comunicación, marketing digital y creación de contenido.
-        Este es un recorrido por mis proyectos, ideas y experiencias.
+        Comunicación · Marketing Digital · Creación de Contenido
       </p>
     </section>
 
-    <section class="folders">
+    <section class="carpetas" aria-label="Secciones del portfolio">
 
-      <button class="folder" onclick="openWindow('about')">
-        <span class="symbol">📁</span>
+      <button class="carpeta" onclick="abrirVentana('sobre-mi')">
+        <span class="icono-carpeta" style="--color:#e6c45d"></span>
         <span>Sobre mí</span>
       </button>
 
-      <button class="folder" onclick="openWindow('projects')">
-        <span class="symbol">📂</span>
+      <button class="carpeta" onclick="abrirVentana('proyectos')">
+        <span class="icono-carpeta" style="--color:#ef9b58"></span>
         <span>Proyectos</span>
       </button>
 
-      <button class="folder" onclick="openWindow('content')">
-        <span class="symbol">🖼️</span>
+      <button class="carpeta" onclick="abrirVentana('contenido')">
+        <span class="icono-carpeta" style="--color:#ef9bb5"></span>
         <span>Contenido</span>
       </button>
 
-      <button class="folder" onclick="openWindow('strategy')">
-        <span class="symbol">📊</span>
+      <button class="carpeta" onclick="abrirVentana('estrategias')">
+        <span class="icono-carpeta" style="--color:#83bce0"></span>
         <span>Estrategias</span>
       </button>
 
-      <button class="folder" onclick="openWindow('photo')">
-        <span class="symbol">📷</span>
+      <button class="carpeta" onclick="abrirVentana('fotografia')">
+        <span class="icono-carpeta" style="--color:#b9a0dc"></span>
         <span>Fotografía</span>
       </button>
 
-      <button class="folder" onclick="openWindow('contact')">
-        <span class="symbol">✉️</span>
+      <button class="carpeta" onclick="abrirVentana('experiencia')">
+        <span class="icono-carpeta" style="--color:#c5dc73"></span>
+        <span>Experiencia</span>
+      </button>
+
+      <button class="carpeta" onclick="abrirVentana('cv')">
+        <span class="icono-carpeta" style="--color:#d8b5a5"></span>
+        <span>Mi CV</span>
+      </button>
+
+      <button class="carpeta" onclick="abrirVentana('contacto')">
+        <span class="icono-carpeta" style="--color:#a9c9bd"></span>
         <span>Contacto</span>
       </button>
 
     </section>
 
-    <aside class="note">
-      <strong>Mi lista creativa ✦</strong>
-      Crear ideas.<br>
-      Conectar personas.<br>
-      Comunicar con intención.
-    </aside>
+    <footer class="pie">
+      COMUNICACIÓN · CREATIVIDAD · MARKETING
+    </footer>
 
   </main>
 
-  <section class="window" id="about">
-    <div class="window-header">
-      <span>📁 Sobre mí</span>
-      <button onclick="closeWindows()">×</button>
-    </div>
-    <div class="window-content">
-      <h2>¡Hola, soy Javiera!</h2>
-      <p>
-        Este espacio reúne mi recorrido profesional,
-        mi experiencia en comunicación y mi trabajo creativo.
-      </p>
-      <p>
-        Aquí conocerás más sobre mi perfil, experiencia
-        y proyectos.
-      </p>
-    </div>
-  </section>
+  <!-- Ventana emergente -->
 
-  <section class="window" id="projects">
-    <div class="window-header">
-      <span>📂 Mis proyectos</span>
-      <button onclick="closeWindows()">×</button>
-    </div>
-    <div class="window-content">
-      <h2>Proyectos</h2>
-      <p>Una selección de proyectos y colaboraciones.</p>
-      <p>Próximamente incorporaremos aquí tus trabajos reales.</p>
-    </div>
-  </section>
+  <div class="fondo-ventana" id="fondo-ventana"
+       onclick="cerrarAlFondo(event)">
+    <section class="ventana" role="dialog"
+             aria-modal="true" aria-labelledby="titulo-ventana">
 
-  <section class="window" id="content">
-    <div class="window-header">
-      <span>🖼️ Creación de contenido</span>
-      <button onclick="closeWindows()">×</button>
-    </div>
-    <div class="window-content">
-      <h2>Contenido digital</h2>
-      <p>Diseño de publicaciones, reels, carruseles y piezas visuales.</p>
-    </div>
-  </section>
+      <div class="barra-ventana">
+        <span id="nombre-ventana">📁 Mi carpeta</span>
+        <button class="cerrar" onclick="cerrarVentana()"
+                aria-label="Cerrar ventana">×</button>
+      </div>
 
-  <section class="window" id="strategy">
-    <div class="window-header">
-      <span>📊 Estrategias</span>
-      <button onclick="closeWindows()">×</button>
-    </div>
-    <div class="window-content">
-      <h2>Marketing y comunicación</h2>
-      <p>Planificación de contenidos, campañas y estrategias digitales.</p>
-    </div>
-  </section>
+      <div class="contenido-ventana">
+        <h2 id="titulo-ventana">Bienvenida</h2>
+        <div id="texto-ventana"></div>
+      </div>
 
-  <section class="window" id="photo">
-    <div class="window-header">
-      <span>📷 Fotografía</span>
-      <button onclick="closeWindows()">×</button>
-    </div>
-    <div class="window-content">
-      <h2>Mi mirada visual</h2>
-      <p>Una galería para mostrar fotografías y trabajos visuales.</p>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="window" id="contact">
-    <div class="window-header">
-      <span>✉️ Contacto</span>
-      <button onclick="closeWindows()">×</button>
-    </div>
-    <div class="window-content">
-      <h2>Conversemos</h2>
-      <p>¿Tienes un proyecto o una idea?</p>
-      <p>Pronto agregaremos aquí tus datos de contacto y redes profesionales.</p>
-    </div>
-  </section>
-
-  <footer class="taskbar">
-    <div class="start">✦ JAVIERA'S DESKTOP</div>
-    <div>Comunicación · Creatividad · Marketing</div>
-  </footer>
+  <nav class="barra-inferior" aria-label="Accesos rápidos">
+    <button class="acceso rosa" onclick="abrirVentana('sobre-mi')"
+            aria-label="Sobre mí">☺</button>
+    <button class="acceso azul" onclick="abrirVentana('proyectos')"
+            aria-label="Proyectos">▦</button>
+    <button class="acceso lila" onclick="abrirVentana('contacto')"
+            aria-label="Contacto">✉</button>
+  </nav>
 
   <script>
-    function openWindow(id) {
-      closeWindows();
-      document.getElementById(id).style.display = "block";
+    const secciones = {
+      "sobre-mi": {
+        nombre: "📁 Sobre mí",
+        titulo: "Un poco sobre mí",
+        texto: `
+          <p>¡Hola! Soy Javiera.</p>
+          <p>Me interesa la comunicación, el marketing digital,
+          la creación de contenido y el desarrollo de ideas
+          que conecten marcas con personas.</p>
+          <div class="pendiente">
+            Aquí incorporaremos tu presentación profesional,
+            formación, intereses y enfoque de trabajo.
+          </div>
+        `
+      },
+
+      "proyectos": {
+        nombre: "📁 Proyectos",
+        titulo: "Mis proyectos",
+        texto: `
+          <p>Una selección de proyectos, marcas y colaboraciones.</p>
+          <div class="pendiente">
+            Aquí mostraremos tus proyectos reales, sus objetivos,
+            tu participación y sus resultados cuando corresponda.
+          </div>
+        `
+      },
+
+      "contenido": {
+        nombre: "📁 Contenido",
+        titulo: "Creación de contenido",
+        texto: `
+          <p>Ideas que se convierten en piezas de comunicación.</p>
+          <div class="pendiente">
+            Aquí incorporaremos diseños para redes sociales,
+            carruseles, reels, fotografías y campañas.
+          </div>
+        `
+      },
+
+      "estrategias": {
+        nombre: "📁 Estrategias",
+        titulo: "Estrategia digital",
+        texto: `
+          <p>Planificación, análisis y comunicación con intención.</p>
+          <div class="pendiente">
+            Aquí presentaremos estrategias de contenido,
+            planificación digital y trabajos de marketing.
+          </div>
+        `
+      },
+
+      "fotografia": {
+        nombre: "📁 Fotografía",
+        titulo: "Mirada visual",
+        texto: `
+          <p>Una galería de fotografías y trabajos visuales.</p>
+          <div class="pendiente">
+            Aquí agregaremos tus fotografías y material audiovisual.
+          </div>
+        `
+      },
+
+      "experiencia": {
+        nombre: "📁 Experiencia",
+        titulo: "Experiencia profesional",
+        texto: `
+          <p>Un recorrido por mi experiencia y colaboraciones.</p>
+          <div class="pendiente">
+            Aquí incorporaremos tus cargos, funciones,
+            responsabilidades y principales aportes.
+          </div>
+        `
+      },
+
+      "cv": {
+        nombre: "📄 Mi CV",
+        titulo: "Currículum profesional",
+        texto: `
+          <p>Mi trayectoria profesional en un solo lugar.</p>
+          <div class="pendiente">
+            Próximamente incorporaremos tu currículum en PDF
+            para que pueda consultarse desde esta sección.
+          </div>
+        `
+      },
+
+      "contacto": {
+        nombre: "✉ Contacto",
+        titulo: "Conversemos",
+        texto: `
+          <p>¿Tienes un proyecto, una idea o una colaboración
+          en mente? Me encantará conocerla.</p>
+          <div class="pendiente">
+            Aquí agregaremos tu correo profesional y tus
+            redes de contacto.
+          </div>
+        `
+      }
+    };
+
+    function abrirVentana(id) {
+      const seccion = secciones[id];
+      if (!seccion) return;
+
+      document.getElementById("nombre-ventana").textContent =
+        seccion.nombre;
+
+      document.getElementById("titulo-ventana").textContent =
+        seccion.titulo;
+
+      document.getElementById("texto-ventana").innerHTML =
+        seccion.texto;
+
+      document.getElementById("fondo-ventana")
+        .classList.add("abierta");
     }
 
-    function closeWindows() {
-      document.querySelectorAll(".window").forEach(function(window) {
-        window.style.display = "none";
-      });
+    function cerrarVentana() {
+      document.getElementById("fondo-ventana")
+        .classList.remove("abierta");
     }
+
+    function cerrarAlFondo(event) {
+      if (event.target.id === "fondo-ventana") {
+        cerrarVentana();
+      }
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        cerrarVentana();
+      }
+    });
   </script>
 
 </body>
