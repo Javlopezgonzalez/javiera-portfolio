@@ -2,632 +2,689 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio profesional de comunicación, marketing digital y creación de contenido.">
-  <title>Portfolio | Javiera</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi universo creativo | Portafolio</title>
 
-  <style>
-    :root {
-      --fondo: #fbf9f7;
-      --texto: #242222;
-      --secundario: #77716f;
-      --linea: rgba(202, 157, 157, 0.20);
-      --amarillo: #f6df70;
-      --rosa: #ef9bb5;
-      --azul: #83bce0;
-      --lila: #b9a0dc;
-      --verde: #c5dc73;
-      --naranja: #f49b58;
-    }
+<style>
+:root {
+  --fondo: #f8f6f2;
+  --papel: #fffdf8;
+  --texto: #25231f;
+  --verde: #07574f;
+  --rosa: #e9a2b7;
+  --amarillo: #f3d878;
+  --linea: rgba(70, 55, 45, .10);
+}
 
-    * {
-      box-sizing: border-box;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--texto);
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: var(--fondo);
-      background-image:
-        linear-gradient(var(--linea) 1px, transparent 1px),
-        linear-gradient(90deg, var(--linea) 1px, transparent 1px);
-      background-size: 36px 36px;
-      overflow-x: hidden;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    .escritorio {
-      position: relative;
-      min-height: 100vh;
-      padding: 34px 4vw 105px;
-      overflow: hidden;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--texto);
+  background-color: var(--fondo);
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 36px 36px;
+  overflow-x: hidden;
+}
 
-    .encabezado {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      position: relative;
-      z-index: 2;
-    }
+button {
+  font: inherit;
+}
 
-    .marca {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
+.pantalla-inicio {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: opacity .6s ease, transform .6s ease;
+}
 
-    .marca span {
-      color: #d47e9d;
-    }
+.mini-texto {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #80796e;
+  margin-bottom: 20px;
+}
 
-    .etiqueta {
-      color: var(--secundario);
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+.titulo-portafolio {
+  border: 0;
+  background: transparent;
+  color: #171614;
+  font-family: Georgia, serif;
+  font-size: clamp(76px, 15vw, 190px);
+  font-style: italic;
+  letter-spacing: -9px;
+  line-height: .95;
+  cursor: pointer;
+  padding: 10px;
+  transition: transform .35s ease, color .35s ease;
+  animation: aparecer 1.2s ease both;
+}
 
-    .bienvenida {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      width: min(850px, 90%);
-      margin: 105px auto 0;
-    }
+.titulo-portafolio:hover {
+  transform: rotate(-3deg) scale(1.06);
+  color: var(--verde);
+}
 
-    .bienvenida .sobrelinea {
-      color: #9a8588;
-      font-size: 13px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
+.titulo-portafolio:active {
+  transform: scale(.92) rotate(2deg);
+}
 
-    .bienvenida h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(58px, 10vw, 128px);
-      font-weight: normal;
-      font-style: italic;
-      letter-spacing: -6px;
-      line-height: 0.95;
-    }
+.subtitulo {
+  color: #777168;
+  font-size: clamp(14px, 2vw, 19px);
+  margin-top: 25px;
+  line-height: 1.6;
+}
 
-    .bienvenida h2 {
-      margin: 25px 0 12px;
-      font-size: clamp(20px, 3vw, 30px);
-      font-weight: 400;
-      letter-spacing: -0.7px;
-    }
+.indicacion {
+  margin-top: 38px;
+  padding: 13px 23px;
+  border: 1px solid #cfc7ba;
+  border-radius: 40px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  animation: flotar 2s ease-in-out infinite;
+}
 
-    .bienvenida p {
-      color: var(--secundario);
-      font-size: 15px;
-      line-height: 1.7;
-      margin: 0;
-    }
+.decoracion {
+  position: absolute;
+  font-size: 34px;
+  opacity: .8;
+}
 
-    /* Nota adhesiva */
+.decoracion.uno { top: 18%; left: 12%; transform: rotate(-15deg); }
+.decoracion.dos { bottom: 20%; right: 13%; transform: rotate(15deg); }
+.decoracion.tres { top: 25%; right: 20%; font-size: 20px; }
+.decoracion.cuatro { bottom: 25%; left: 19%; font-size: 22px; }
 
-    .nota {
-      position: absolute;
-      top: 115px;
-      left: 4vw;
-      width: 235px;
-      padding: 22px;
-      background: #fff0a9;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
-      transform: rotate(-2deg);
-      z-index: 3;
-    }
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    .nota h3 {
-      margin: 0 0 15px;
-      font-size: 13px;
-      letter-spacing: 1px;
-    }
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
 
-    .nota p {
-      margin: 10px 0;
-      font-size: 14px;
-      line-height: 1.4;
-    }
+/* ESCRITORIO */
 
-    .nota .hecho {
-      color: #8e8580;
-      text-decoration: line-through;
-    }
+.escritorio {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+  padding: 28px 4vw 100px;
+  animation: aparecer .8s ease both;
+}
 
-    /* Carpetas */
+.escritorio.activo {
+  display: block;
+}
 
-    .carpetas {
-      position: relative;
-      z-index: 2;
-      width: min(1050px, 94%);
-      margin: 85px auto 0;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 42px 35px;
-      justify-items: center;
-    }
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 45px;
+}
 
-    .carpeta {
-      border: 0;
-      background: transparent;
-      color: var(--texto);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      min-width: 115px;
-      padding: 8px;
-      font-size: 14px;
-      transition: transform .2s ease;
-    }
+.marca {
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--verde);
+  font-size: 19px;
+}
 
-    .carpeta:hover {
-      transform: translateY(-7px);
-    }
+.fecha {
+  color: #80796e;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
 
-    .icono-carpeta {
-      width: 68px;
-      height: 48px;
-      position: relative;
-      display: block;
-      background: var(--color);
-      border-radius: 5px 7px 9px 9px;
-      box-shadow: 0 5px 8px rgba(0,0,0,.10);
-    }
+.presentacion {
+  max-width: 850px;
+  margin: 35px auto 20px;
+  text-align: center;
+}
 
-    .icono-carpeta::before {
-      content: "";
-      position: absolute;
-      left: 2px;
-      top: -8px;
-      width: 29px;
-      height: 11px;
-      background: var(--color);
-      border-radius: 6px 6px 0 0;
-    }
+.presentacion .etiqueta {
+  color: #9b8062;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
 
-    .icono-carpeta::after {
-      content: "";
-      position: absolute;
-      top: 4px;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: rgba(255,255,255,.42);
-      border-radius: 4px;
-    }
+.presentacion h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 6vw, 70px);
+  line-height: 1.08;
+  margin: 17px 0;
+  letter-spacing: -2px;
+}
 
-    .carpeta small {
-      color: var(--secundario);
-      font-size: 11px;
-    }
+.presentacion h1 span {
+  color: var(--verde);
+  font-style: italic;
+}
 
-    /* Ventanas */
+.presentacion p {
+  color: #777168;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 15px;
+}
 
-    .fondo-ventana {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: rgba(35, 30, 30, .25);
-      backdrop-filter: blur(3px);
-    }
+/* CARPETAS DESORDENADAS */
 
-    .fondo-ventana.abierta {
-      display: flex;
-    }
+.zona-carpetas {
+  position: relative;
+  min-height: 450px;
+  max-width: 1100px;
+  margin: 20px auto;
+}
 
-    .ventana {
-      width: min(620px, 100%);
-      max-height: 80vh;
-      overflow: auto;
-      background: #fffdf9;
-      border: 2px solid #d9b84e;
-      box-shadow: 0 20px 55px rgba(0,0,0,.18);
-    }
+.carpeta {
+  position: absolute;
+  width: 125px;
+  min-height: 100px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  color: var(--texto);
+  transition: transform .3s ease;
+  animation: entrarCarpeta .8s ease both;
+}
 
-    .barra-ventana {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 19px;
-      background: #292626;
-      color: white;
-      font-size: 14px;
-    }
+.carpeta:hover {
+  transform: translateY(-12px) rotate(-4deg) scale(1.08);
+  z-index: 5;
+}
 
-    .cerrar {
-      border: 0;
-      background: #f2cf64;
-      color: #292626;
-      width: 32px;
-      height: 32px;
-      font-size: 20px;
-      cursor: pointer;
-    }
+.carpeta .icono {
+  display: block;
+  font-size: 59px;
+  filter: drop-shadow(2px 5px 3px #0002);
+  margin-bottom: 8px;
+}
 
-    .contenido-ventana {
-      padding: 30px;
-    }
+.carpeta .nombre {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
 
-    .contenido-ventana h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 32px;
-      font-weight: normal;
-      margin: 0 0 18px;
-    }
+.carpeta:nth-child(1) { top: 28px; left: 4%; transform: rotate(-8deg); }
+.carpeta:nth-child(2) { top: 175px; left: 25%; transform: rotate(6deg); }
+.carpeta:nth-child(3) { top: 35px; left: 51%; transform: rotate(5deg); }
+.carpeta:nth-child(4) { top: 220px; left: 72%; transform: rotate(-7deg); }
+.carpeta:nth-child(5) { top: 285px; left: 10%; transform: rotate(7deg); }
+.carpeta:nth-child(6) { top: 90px; left: 83%; transform: rotate(-5deg); }
 
-    .contenido-ventana p {
-      color: #625d59;
-      line-height: 1.8;
-    }
+@keyframes entrarCarpeta {
+  from { opacity: 0; transform: translateY(30px) scale(.8); }
+  to { opacity: 1; }
+}
 
-    .contenido-ventana .pendiente {
-      margin-top: 22px;
-      padding: 12px;
-      background: #f7f0e9;
-      font-size: 13px;
-    }
+.nota {
+  position: absolute;
+  top: 175px;
+  left: 48%;
+  width: 185px;
+  padding: 19px;
+  background: #fff0a9;
+  box-shadow: 2px 7px 18px #0001;
+  transform: rotate(5deg);
+  font-family: Georgia, serif;
+  line-height: 1.6;
+  z-index: 1;
+}
 
-    /* Barra inferior */
+.nota strong {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 16px;
+}
 
-    .barra-inferior {
-      position: fixed;
-      z-index: 5;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 15px;
-      background: rgba(255,255,255,.88);
-      border: 1px solid #eee6e3;
-      border-radius: 24px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.10);
-      backdrop-filter: blur(10px);
-    }
+/* VENTANAS */
 
-    .acceso {
-      width: 46px;
-      height: 46px;
-      border: 0;
-      border-radius: 15px;
-      cursor: pointer;
-      color: white;
-      font-size: 20px;
-      transition: transform .2s;
-    }
+.ventana {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  width: min(680px, 90vw);
+  max-height: 78vh;
+  overflow-y: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--papel);
+  border: 2px solid var(--verde);
+  box-shadow: 0 20px 70px #0003;
+}
 
-    .acceso:hover {
-      transform: translateY(-4px);
-    }
+.ventana.abierta {
+  display: block;
+  animation: abrirVentana .35s ease both;
+}
 
-    .rosa { background: var(--rosa); }
-    .azul { background: var(--azul); }
-    .lila { background: var(--lila); }
+@keyframes abrirVentana {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(.93); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
 
-    .pie {
-      position: absolute;
-      bottom: 27px;
-      right: 4vw;
-      color: #938a86;
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
+.cabecera-ventana {
+  background: var(--verde);
+  color: white;
+  padding: 14px 19px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+}
 
-    @media (max-width: 760px) {
-      .escritorio {
-        padding: 25px 20px 110px;
-      }
+.cabecera-ventana strong {
+  font-size: 14px;
+  letter-spacing: .5px;
+}
 
-      .encabezado {
-        align-items: flex-start;
-      }
+.cerrar {
+  border: 0;
+  background: var(--amarillo);
+  color: #29251c;
+  width: 31px;
+  height: 31px;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: bold;
+}
 
-      .etiqueta {
-        max-width: 145px;
-        text-align: right;
-        line-height: 1.5;
-        font-size: 10px;
-      }
+.contenido-ventana {
+  padding: 30px;
+  line-height: 1.75;
+}
 
-      .nota {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: min(240px, 85%);
-        margin: 48px auto 0;
-      }
+.contenido-ventana h2 {
+  color: var(--verde);
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: normal;
+  margin-top: 0;
+}
 
-      .bienvenida {
-        margin-top: 55px;
-        width: 100%;
-      }
+.contenido-ventana p {
+  color: #625e56;
+}
 
-      .bienvenida h1 {
-        letter-spacing: -3px;
-      }
+.contenido-ventana .aviso {
+  background: #f5eee2;
+  padding: 13px;
+  font-size: 13px;
+}
 
-      .carpetas {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 32px 12px;
-        margin-top: 55px;
-      }
+.pie {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--verde);
+  color: white;
+  padding: 15px 4vw;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  letter-spacing: .5px;
+  z-index: 10;
+}
 
-      .carpeta {
-        min-width: 100px;
-      }
+.boton-volver {
+  position: fixed;
+  bottom: 65px;
+  right: 20px;
+  border: 0;
+  background: var(--rosa);
+  color: #35232a;
+  padding: 12px 17px;
+  border-radius: 30px;
+  cursor: pointer;
+  z-index: 12;
+  box-shadow: 0 5px 15px #0002;
+}
 
-      .pie {
-        display: none;
-      }
-    }
+.sombra {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #172d2a55;
+  z-index: 15;
+}
 
-    @media (max-width: 380px) {
-      .bienvenida h1 {
-        font-size: 54px;
-      }
+.sombra.activa {
+  display: block;
+}
 
-      .bienvenida h2 {
-        font-size: 19px;
-      }
-    }
-  </style>
+@media (max-width: 650px) {
+  .titulo-portafolio {
+    letter-spacing: -5px;
+  }
+
+  .decoracion.uno { left: 5%; }
+  .decoracion.dos { right: 5%; }
+
+  .zona-carpetas {
+    min-height: 560px;
+  }
+
+  .carpeta {
+    width: 105px;
+  }
+
+  .carpeta .icono {
+    font-size: 48px;
+  }
+
+  .carpeta:nth-child(1) { top: 15px; left: 3%; }
+  .carpeta:nth-child(2) { top: 145px; left: 55%; }
+  .carpeta:nth-child(3) { top: 270px; left: 5%; }
+  .carpeta:nth-child(4) { top: 390px; left: 55%; }
+  .carpeta:nth-child(5) { top: 170px; left: 5%; }
+  .carpeta:nth-child(6) { top: 35px; left: 57%; }
+
+  .nota {
+    top: 310px;
+    left: 42%;
+    width: 145px;
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .contenido-ventana {
+    padding: 22px;
+  }
+
+  .pie {
+    font-size: 10px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="escritorio">
 
-    <header class="encabezado">
-      <div class="marca">JAVIERA<span>.</span></div>
-      <div class="etiqueta">Mi espacio creativo · Portfolio</div>
-    </header>
+<!-- PRIMERA ENTRADA -->
+<section class="pantalla-inicio" id="inicio">
+  <span class="decoracion uno">✳</span>
+  <span class="decoracion dos">✦</span>
+  <span class="decoracion tres">✷</span>
+  <span class="decoracion cuatro">✳</span>
 
-    <aside class="nota">
-      <h3>✦ MI TABLERO CREATIVO</h3>
-      <p class="hecho">Crear ideas con intención.</p>
-      <p class="hecho">Conectar marcas y personas.</p>
-      <p>Contar historias que importan.</p>
-    </aside>
+  <div class="mini-texto">Un espacio para crear, conectar y contar</div>
 
-    <section class="bienvenida">
-      <div class="sobrelinea">Un espacio para crear y comunicar</div>
-      <h1>¡Hola!</h1>
-      <h2>¡Bienvenido/a a conocer mi portfolio!</h2>
-      <p>
-        Comunicación · Marketing Digital · Creación de Contenido
-      </p>
-    </section>
+  <button class="titulo-portafolio" onclick="entrar()">
+    portafolio.
+  </button>
 
-    <section class="carpetas" aria-label="Secciones del portfolio">
-
-      <button class="carpeta" onclick="abrirVentana('sobre-mi')">
-        <span class="icono-carpeta" style="--color:#e6c45d"></span>
-        <span>Sobre mí</span>
-      </button>
-
-      <button class="carpeta" onclick="abrirVentana('proyectos')">
-        <span class="icono-carpeta" style="--color:#ef9b58"></span>
-        <span>Proyectos</span>
-      </button>
-
-      <button class="carpeta" onclick="abrirVentana('contenido')">
-        <span class="icono-carpeta" style="--color:#ef9bb5"></span>
-        <span>Contenido</span>
-      </button>
-
-      <button class="carpeta" onclick="abrirVentana('estrategias')">
-        <span class="icono-carpeta" style="--color:#83bce0"></span>
-        <span>Estrategias</span>
-      </button>
-
-      <button class="carpeta" onclick="abrirVentana('fotografia')">
-        <span class="icono-carpeta" style="--color:#b9a0dc"></span>
-        <span>Fotografía</span>
-      </button>
-
-      <button class="carpeta" onclick="abrirVentana('experiencia')">
-        <span class="icono-carpeta" style="--color:#c5dc73"></span>
-        <span>Experiencia</span>
-      </button>
-
-      <button class="carpeta" onclick="abrirVentana('cv')">
-        <span class="icono-carpeta" style="--color:#d8b5a5"></span>
-        <span>Mi CV</span>
-      </button>
-
-      <button class="carpeta" onclick="abrirVentana('contacto')">
-        <span class="icono-carpeta" style="--color:#a9c9bd"></span>
-        <span>Contacto</span>
-      </button>
-
-    </section>
-
-    <footer class="pie">
-      COMUNICACIÓN · CREATIVIDAD · MARKETING
-    </footer>
-
-  </main>
-
-  <!-- Ventana emergente -->
-
-  <div class="fondo-ventana" id="fondo-ventana"
-       onclick="cerrarAlFondo(event)">
-    <section class="ventana" role="dialog"
-             aria-modal="true" aria-labelledby="titulo-ventana">
-
-      <div class="barra-ventana">
-        <span id="nombre-ventana">📁 Mi carpeta</span>
-        <button class="cerrar" onclick="cerrarVentana()"
-                aria-label="Cerrar ventana">×</button>
-      </div>
-
-      <div class="contenido-ventana">
-        <h2 id="titulo-ventana">Bienvenida</h2>
-        <div id="texto-ventana"></div>
-      </div>
-
-    </section>
+  <div class="subtitulo">
+    Ideas, estrategia y creatividad.<br>
+    Un poquito de lo que soy y de todo lo que hago.
   </div>
 
-  <nav class="barra-inferior" aria-label="Accesos rápidos">
-    <button class="acceso rosa" onclick="abrirVentana('sobre-mi')"
-            aria-label="Sobre mí">☺</button>
-    <button class="acceso azul" onclick="abrirVentana('proyectos')"
-            aria-label="Proyectos">▦</button>
-    <button class="acceso lila" onclick="abrirVentana('contacto')"
-            aria-label="Contacto">✉</button>
-  </nav>
+  <div class="indicacion">TOCA PARA ENTRAR ↓</div>
+</section>
 
-  <script>
-    const secciones = {
-      "sobre-mi": {
-        nombre: "📁 Sobre mí",
-        titulo: "Un poco sobre mí",
-        texto: `
-          <p>¡Hola! Soy Javiera.</p>
-          <p>Me interesa la comunicación, el marketing digital,
-          la creación de contenido y el desarrollo de ideas
-          que conecten marcas con personas.</p>
-          <div class="pendiente">
-            Aquí incorporaremos tu presentación profesional,
-            formación, intereses y enfoque de trabajo.
-          </div>
-        `
-      },
+<!-- ESCRITORIO CREATIVO -->
+<main class="escritorio" id="escritorio">
 
-      "proyectos": {
-        nombre: "📁 Proyectos",
-        titulo: "Mis proyectos",
-        texto: `
-          <p>Una selección de proyectos, marcas y colaboraciones.</p>
-          <div class="pendiente">
-            Aquí mostraremos tus proyectos reales, sus objetivos,
-            tu participación y sus resultados cuando corresponda.
-          </div>
-        `
-      },
+  <header class="barra-superior">
+    <div class="marca">MI UNIVERSO CREATIVO ✳</div>
+    <div class="fecha">COMUNICACIÓN · MARKETING · CONTENIDO</div>
+  </header>
 
-      "contenido": {
-        nombre: "📁 Contenido",
-        titulo: "Creación de contenido",
-        texto: `
-          <p>Ideas que se convierten en piezas de comunicación.</p>
-          <div class="pendiente">
-            Aquí incorporaremos diseños para redes sociales,
-            carruseles, reels, fotografías y campañas.
-          </div>
-        `
-      },
+  <section class="presentacion">
+    <div class="etiqueta">¡Hola! Qué bueno que estés por aquí</div>
+    <h1>No se trata solo de comunicar.<br>
+      Se trata de <span>crear conexión.</span>
+    </h1>
+    <p>
+      Bueno, este es mi pequeño rincón creativo.
+      Aquí vas a encontrar ideas, proyectos, estrategias,
+      contenido y algunas historias que me encanta contar.
+      ¡Pasa, mira y exploremos!
+    </p>
+  </section>
 
-      "estrategias": {
-        nombre: "📁 Estrategias",
-        titulo: "Estrategia digital",
-        texto: `
-          <p>Planificación, análisis y comunicación con intención.</p>
-          <div class="pendiente">
-            Aquí presentaremos estrategias de contenido,
-            planificación digital y trabajos de marketing.
-          </div>
-        `
-      },
+  <section class="zona-carpetas">
 
-      "fotografia": {
-        nombre: "📁 Fotografía",
-        titulo: "Mirada visual",
-        texto: `
-          <p>Una galería de fotografías y trabajos visuales.</p>
-          <div class="pendiente">
-            Aquí agregaremos tus fotografías y material audiovisual.
-          </div>
-        `
-      },
+    <button class="carpeta" onclick="abrir('sobre')">
+      <span class="icono">📁</span>
+      <span class="nombre">Sobre mí</span>
+    </button>
 
-      "experiencia": {
-        nombre: "📁 Experiencia",
-        titulo: "Experiencia profesional",
-        texto: `
-          <p>Un recorrido por mi experiencia y colaboraciones.</p>
-          <div class="pendiente">
-            Aquí incorporaremos tus cargos, funciones,
-            responsabilidades y principales aportes.
-          </div>
-        `
-      },
+    <button class="carpeta" onclick="abrir('proyectos')">
+      <span class="icono">🗂️</span>
+      <span class="nombre">Proyectos</span>
+    </button>
 
-      "cv": {
-        nombre: "📄 Mi CV",
-        titulo: "Currículum profesional",
-        texto: `
-          <p>Mi trayectoria profesional en un solo lugar.</p>
-          <div class="pendiente">
-            Próximamente incorporaremos tu currículum en PDF
-            para que pueda consultarse desde esta sección.
-          </div>
-        `
-      },
+    <button class="carpeta" onclick="abrir('contenido')">
+      <span class="icono">🖼️</span>
+      <span class="nombre">Contenido</span>
+    </button>
 
-      "contacto": {
-        nombre: "✉ Contacto",
-        titulo: "Conversemos",
-        texto: `
-          <p>¿Tienes un proyecto, una idea o una colaboración
-          en mente? Me encantará conocerla.</p>
-          <div class="pendiente">
-            Aquí agregaremos tu correo profesional y tus
-            redes de contacto.
-          </div>
-        `
-      }
-    };
+    <button class="carpeta" onclick="abrir('estrategias')">
+      <span class="icono">📊</span>
+      <span class="nombre">Estrategias</span>
+    </button>
 
-    function abrirVentana(id) {
-      const seccion = secciones[id];
-      if (!seccion) return;
+    <button class="carpeta" onclick="abrir('fotografia')">
+      <span class="icono">📷</span>
+      <span class="nombre">Fotografía</span>
+    </button>
 
-      document.getElementById("nombre-ventana").textContent =
-        seccion.nombre;
+    <button class="carpeta" onclick="abrir('contacto')">
+      <span class="icono">✉️</span>
+      <span class="nombre">Contacto</span>
+    </button>
 
-      document.getElementById("titulo-ventana").textContent =
-        seccion.titulo;
+    <aside class="nota">
+      <strong>Una pequeña nota ✦</strong>
+      Crear ideas.<br>
+      Conectar personas.<br>
+      Comunicar con intención.
+    </aside>
 
-      document.getElementById("texto-ventana").innerHTML =
-        seccion.texto;
+  </section>
 
-      document.getElementById("fondo-ventana")
-        .classList.add("abierta");
-    }
+  <footer class="pie">
+    <strong>✦ MI ESCRITORIO CREATIVO</strong>
+    <span>Ideas · Personas · Historias</span>
+  </footer>
 
-    function cerrarVentana() {
-      document.getElementById("fondo-ventana")
-        .classList.remove("abierta");
-    }
+</main>
 
-    function cerrarAlFondo(event) {
-      if (event.target.id === "fondo-ventana") {
-        cerrarVentana();
-      }
-    }
+<!-- FONDO DE LAS VENTANAS -->
+<div class="sombra" id="sombra" onclick="cerrar()"></div>
 
-    document.addEventListener("keydown", function(event) {
-      if (event.key === "Escape") {
-        cerrarVentana();
-      }
-    });
-  </script>
+<!-- VENTANA SOBRE MI -->
+<section class="ventana" id="sobre">
+  <div class="cabecera-ventana">
+    <strong>📁 Un poquito sobre mí</strong>
+    <button class="cerrar" onclick="cerrar()">×</button>
+  </div>
+  <div class="contenido-ventana">
+    <h2>¡Hola! Soy Javiera.</h2>
+    <p>
+      Me gusta comunicar, crear ideas y encontrar formas
+      distintas de conectar con las personas.
+    </p>
+    <p>
+      Este espacio es para mostrar mi recorrido,
+      mis experiencias y todo lo que voy construyendo
+      en el mundo de la comunicación y el marketing digital.
+    </p>
+    <p class="aviso">
+      Esta sección la completaremos con tu CV y tu historia profesional.
+    </p>
+  </div>
+</section>
+
+<!-- VENTANA PROYECTOS -->
+<section class="ventana" id="proyectos">
+  <div class="cabecera-ventana">
+    <strong>🗂️ Mis proyectos</strong>
+    <button class="cerrar" onclick="cerrar()">×</button>
+  </div>
+  <div class="contenido-ventana">
+    <h2>Ideas que se convierten en proyectos.</h2>
+    <p>
+      Aquí vamos a reunir marcas, colaboraciones,
+      campañas y proyectos en los que he participado.
+    </p>
+    <p class="aviso">Próximamente: proyectos reales, procesos y resultados.</p>
+  </div>
+</section>
+
+<!-- VENTANA CONTENIDO -->
+<section class="ventana" id="contenido">
+  <div class="cabecera-ventana">
+    <strong>🖼️ Creación de contenido</strong>
+    <button class="cerrar" onclick="cerrar()">×</button>
+  </div>
+  <div class="contenido-ventana">
+    <h2>Ideas que toman forma.</h2>
+    <p>
+      Diseños, reels, publicaciones, conceptos visuales
+      y contenido pensado para contar historias.
+    </p>
+    <p class="aviso">Aquí mostraremos tus piezas gráficas y publicaciones.</p>
+  </div>
+</section>
+
+<!-- VENTANA ESTRATEGIAS -->
+<section class="ventana" id="estrategias">
+  <div class="cabecera-ventana">
+    <strong>📊 Estrategias</strong>
+    <button class="cerrar" onclick="cerrar()">×</button>
+  </div>
+  <div class="contenido-ventana">
+    <h2>Detrás de cada publicación, una idea.</h2>
+    <p>
+      Planificación, comunicación, marketing digital,
+      gestión de redes sociales y estrategias de contenido.
+    </p>
+    <p class="aviso">Aquí incorporaremos tus casos y experiencias de trabajo.</p>
+  </div>
+</section>
+
+<!-- VENTANA FOTOGRAFIA -->
+<section class="ventana" id="fotografia">
+  <div class="cabecera-ventana">
+    <strong>📷 Mi mirada visual</strong>
+    <button class="cerrar" onclick="cerrar()">×</button>
+  </div>
+  <div class="contenido-ventana">
+    <h2>También me gusta mirar y contar.</h2>
+    <p>
+      Un espacio para fotografías, registros,
+      momentos y trabajos visuales.
+    </p>
+    <p class="aviso">Pronto agregaremos tus fotografías y material visual.</p>
+  </div>
+</section>
+
+<!-- VENTANA CONTACTO -->
+<section class="ventana" id="contacto">
+  <div class="cabecera-ventana">
+    <strong>✉️ Conversemos</strong>
+    <button class="cerrar" onclick="cerrar()">×</button>
+  </div>
+  <div class="contenido-ventana">
+    <h2>¿Tienes una idea dando vueltas?</h2>
+    <p>
+      Me encanta conocer proyectos, marcas e historias.
+      Si tienes algo en mente, podemos conversar.
+    </p>
+    <p class="aviso">
+      Próximamente agregaremos tu correo y tus redes profesionales.
+    </p>
+  </div>
+</section>
+
+<button class="boton-volver" id="volver" onclick="volverInicio()" style="display:none">
+  ← Volver al inicio
+</button>
+
+<script>
+function entrar() {
+  const inicio = document.getElementById("inicio");
+  const escritorio = document.getElementById("escritorio");
+
+  inicio.style.opacity = "0";
+  inicio.style.transform = "scale(1.08)";
+
+  setTimeout(() => {
+    inicio.style.display = "none";
+    escritorio.classList.add("activo");
+    document.getElementById("volver").style.display = "block";
+  }, 500);
+}
+
+function abrir(id) {
+  cerrar();
+
+  document.getElementById(id).classList.add("abierta");
+  document.getElementById("sombra").classList.add("activa");
+}
+
+function cerrar() {
+  document.querySelectorAll(".ventana").forEach(ventana => {
+    ventana.classList.remove("abierta");
+  });
+
+  document.getElementById("sombra").classList.remove("activa");
+}
+
+function volverInicio() {
+  cerrar();
+
+  document.getElementById("escritorio").classList.remove("activo");
+  document.getElementById("inicio").style.display = "flex";
+  document.getElementById("inicio").style.opacity = "1";
+  document.getElementById("inicio").style.transform = "scale(1)";
+  document.getElementById("volver").style.display = "none";
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    cerrar();
+  }
+});
+</script>
 
 </body>
 </html>
+
