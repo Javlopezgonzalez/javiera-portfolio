@@ -9,7 +9,7 @@
   <style>
     :root {
       --verde: #08736b;
-      --verde-oscuro: #07574f;
+      --verde-oscuro: #064c46;
       --dorado: #d5a52d;
       --marfil: #f5f0e5;
       --texto: #263b36;
@@ -27,12 +27,13 @@
       background:
         radial-gradient(circle at 20% 20%, #16877a, transparent 35%),
         linear-gradient(135deg, #07574f, #08736b 60%, #064b46);
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     .desktop {
       min-height: 100vh;
-      padding: 28px;
+      padding: 25px 40px 85px;
       position: relative;
     }
 
@@ -40,6 +41,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 20px;
       color: white;
       font-family: Arial, sans-serif;
       font-size: 13px;
@@ -54,9 +56,9 @@
     }
 
     .welcome {
-      margin-top: 55px;
+      margin-top: 48px;
       color: white;
-      max-width: 620px;
+      max-width: 900px;
     }
 
     .welcome small {
@@ -66,45 +68,51 @@
     }
 
     .welcome h1 {
-      font-size: clamp(38px, 6vw, 76px);
-      line-height: 1;
+      font-size: clamp(38px, 4vw, 60px);
+      line-height: 1.08;
       font-weight: normal;
       margin: 18px 0;
+      max-width: 850px;
     }
 
     .welcome p {
       font-family: Arial, sans-serif;
       line-height: 1.7;
       color: #e4eee9;
-      max-width: 480px;
+      max-width: 620px;
+      margin-bottom: 0;
     }
 
     .folders {
       display: flex;
       flex-wrap: wrap;
-      gap: 30px;
-      margin-top: 48px;
-      max-width: 680px;
+      gap: 22px;
+      margin-top: 35px;
+      max-width: 900px;
     }
 
     .folder {
       width: 105px;
+      min-height: 110px;
       border: 0;
+      border-radius: 10px;
       background: transparent;
       color: white;
       cursor: pointer;
       font: inherit;
       text-align: center;
-      transition: transform .2s;
+      padding: 10px 5px;
+      transition: transform .2s, background .2s;
     }
 
     .folder:hover {
-      transform: translateY(-7px);
+      transform: translateY(-6px);
+      background: #ffffff18;
     }
 
     .folder .symbol {
       display: block;
-      font-size: 42px;
+      font-size: 43px;
       margin-bottom: 10px;
       filter: drop-shadow(0 5px 5px #003c36);
     }
@@ -116,10 +124,10 @@
 
     .note {
       position: absolute;
-      right: 7%;
+      right: 6%;
       top: 38%;
-      width: 220px;
-      padding: 22px;
+      width: 205px;
+      padding: 20px;
       background: #f4e3a9;
       color: #4a422b;
       transform: rotate(3deg);
@@ -137,6 +145,7 @@
 
     .taskbar {
       position: fixed;
+      z-index: 10;
       bottom: 0;
       left: 0;
       width: 100%;
@@ -147,6 +156,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 15px;
       color: white;
       font-family: Arial, sans-serif;
       font-size: 13px;
@@ -161,12 +171,12 @@
     .window {
       display: none;
       position: fixed;
-      z-index: 5;
-      top: 15%;
+      z-index: 20;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, -50%);
       width: min(600px, 90vw);
-      max-height: 65vh;
+      max-height: 75vh;
       overflow: auto;
       background: var(--marfil);
       border: 2px solid var(--dorado);
@@ -191,6 +201,7 @@
       height: 27px;
       cursor: pointer;
       font-weight: bold;
+      font-size: 18px;
     }
 
     .window-content {
@@ -209,38 +220,56 @@
       color: var(--verde-oscuro);
     }
 
-    @media (max-width: 650px) {
-      body {
-        overflow: auto;
-      }
-
-      .desktop {
-        padding: 20px;
-        padding-bottom: 85px;
-      }
-
-      .welcome {
-        margin-top: 45px;
-      }
-
-      .folders {
-        gap: 20px 10px;
-      }
-
+    @media (max-width: 900px) {
       .note {
         position: static;
-        margin-top: 35px;
+        margin-top: 25px;
         width: min(100%, 280px);
       }
 
+      .folders {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .desktop {
+        padding: 20px 18px 85px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .welcome {
+        margin-top: 38px;
+      }
+
+      .welcome h1 {
+        font-size: 39px;
+      }
+
+      .folders {
+        gap: 12px;
+        justify-content: center;
+      }
+
+      .folder {
+        width: 95px;
+      }
+
       .taskbar {
-        position: fixed;
+        font-size: 11px;
+        padding: 10px 12px;
       }
     }
   </style>
 </head>
 
 <body>
+
   <main class="desktop">
 
     <header class="topbar">
@@ -250,7 +279,12 @@
 
     <section class="welcome">
       <small>BIENVENIDA A MI ESCRITORIO DIGITAL</small>
-      <h1>Ideas que conectan.<br>Historias que comunican.</h1>
+
+      <h1>
+        Ideas que conectan.<br>
+        Historias que comunican.
+      </h1>
+
       <p>
         Comunicación, marketing digital y creación de contenido.
         Este es un recorrido por mis proyectos, ideas y experiencias.
