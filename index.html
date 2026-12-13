@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javiera | Portafolio creativo</title>
+
+  <style>
+    :root {
+      --verde: #08736b;
+      --verde-oscuro: #07574f;
+      --dorado: #d5a52d;
+      --marfil: #f5f0e5;
+      --texto: #263b36;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 20% 20%, #16877a, transparent 35%),
+        linear-gradient(135deg, #07574f, #08736b 60%, #064b46);
+      overflow: hidden;
+    }
+
+    .desktop {
+      min-height: 100vh;
+      padding: 28px;
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .brand {
+      color: var(--dorado);
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .welcome {
+      margin-top: 55px;
+      color: white;
+      max-width: 620px;
+    }
+
+    .welcome small {
+      color: #f2d78c;
+      letter-spacing: 3px;
+      font-family: Arial, sans-serif;
+    }
+
+    .welcome h1 {
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: 1;
+      font-weight: normal;
+      margin: 18px 0;
+    }
+
+    .welcome p {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: #e4eee9;
+      max-width: 480px;
+    }
+
+    .folders {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 48px;
+      max-width: 680px;
+    }
+
+    .folder {
+      width: 105px;
+      border: 0;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      text-align: center;
+      transition: transform .2s;
+    }
+
+    .folder:hover {
+      transform: translateY(-7px);
+    }
+
+    .folder .symbol {
+      display: block;
+      font-size: 42px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 5px 5px #003c36);
+    }
+
+    .folder span:last-child {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    .note {
+      position: absolute;
+      right: 7%;
+      top: 38%;
+      width: 220px;
+      padding: 22px;
+      background: #f4e3a9;
+      color: #4a422b;
+      transform: rotate(3deg);
+      box-shadow: 0 12px 25px #003c3655;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .note strong {
+      display: block;
+      margin-bottom: 10px;
+      font-family: Georgia, serif;
+      font-size: 19px;
+    }
+
+    .taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      min-height: 55px;
+      padding: 10px 22px;
+      background: #063f3b;
+      border-top: 1px solid #d5a52d88;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    .taskbar .start {
+      color: var(--dorado);
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .window {
+      display: none;
+      position: fixed;
+      z-index: 5;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(600px, 90vw);
+      max-height: 65vh;
+      overflow: auto;
+      background: var(--marfil);
+      border: 2px solid var(--dorado);
+      box-shadow: 0 20px 60px #002e2a99;
+    }
+
+    .window-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 18px;
+      background: var(--verde-oscuro);
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .window-header button {
+      border: 0;
+      background: var(--dorado);
+      color: #263b36;
+      width: 27px;
+      height: 27px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .window-content {
+      padding: 25px;
+      line-height: 1.7;
+    }
+
+    .window-content h2 {
+      color: var(--verde-oscuro);
+      font-size: 28px;
+      font-weight: normal;
+      margin-top: 0;
+    }
+
+    .window-content a {
+      color: var(--verde-oscuro);
+    }
+
+    @media (max-width: 650px) {
+      body {
+        overflow: auto;
+      }
+
+      .desktop {
+        padding: 20px;
+        padding-bottom: 85px;
+      }
+
+      .welcome {
+        margin-top: 45px;
+      }
+
+      .folders {
+        gap: 20px 10px;
+      }
+
+      .note {
+        position: static;
+        margin-top: 35px;
+        width: min(100%, 280px);
+      }
+
+      .taskbar {
+        position: fixed;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="desktop">
+
+    <header class="topbar">
+      <div class="brand">JAVIERA.</div>
+      <div>MI ESPACIO CREATIVO · PORTAFOLIO</div>
+    </header>
+
+    <section class="welcome">
+      <small>BIENVENIDA A MI ESCRITORIO DIGITAL</small>
+      <h1>Ideas que conectan.<br>Historias que comunican.</h1>
+      <p>
+        Comunicación, marketing digital y creación de contenido.
+        Este es un recorrido por mis proyectos, ideas y experiencias.
+      </p>
+    </section>
+
+    <section class="folders">
+
+      <button class="folder" onclick="openWindow('about')">
+        <span class="symbol">📁</span>
+        <span>Sobre mí</span>
+      </button>
+
+      <button class="folder" onclick="openWindow('projects')">
+        <span class="symbol">📂</span>
+        <span>Proyectos</span>
+      </button>
+
+      <button class="folder" onclick="openWindow('content')">
+        <span class="symbol">🖼️</span>
+        <span>Contenido</span>
+      </button>
+
+      <button class="folder" onclick="openWindow('strategy')">
+        <span class="symbol">📊</span>
+        <span>Estrategias</span>
+      </button>
+
+      <button class="folder" onclick="openWindow('photo')">
+        <span class="symbol">📷</span>
+        <span>Fotografía</span>
+      </button>
+
+      <button class="folder" onclick="openWindow('contact')">
+        <span class="symbol">✉️</span>
+        <span>Contacto</span>
+      </button>
+
+    </section>
+
+    <aside class="note">
+      <strong>Mi lista creativa ✦</strong>
+      Crear ideas.<br>
+      Conectar personas.<br>
+      Comunicar con intención.
+    </aside>
+
+  </main>
+
+  <section class="window" id="about">
+    <div class="window-header">
+      <span>📁 Sobre mí</span>
+      <button onclick="closeWindows()">×</button>
+    </div>
+    <div class="window-content">
+      <h2>¡Hola, soy Javiera!</h2>
+      <p>
+        Este espacio reúne mi recorrido profesional,
+        mi experiencia en comunicación y mi trabajo creativo.
+      </p>
+      <p>
+        Aquí conocerás más sobre mi perfil, experiencia
+        y proyectos.
+      </p>
+    </div>
+  </section>
+
+  <section class="window" id="projects">
+    <div class="window-header">
+      <span>📂 Mis proyectos</span>
+      <button onclick="closeWindows()">×</button>
+    </div>
+    <div class="window-content">
+      <h2>Proyectos</h2>
+      <p>Una selección de proyectos y colaboraciones.</p>
+      <p>Próximamente incorporaremos aquí tus trabajos reales.</p>
+    </div>
+  </section>
+
+  <section class="window" id="content">
+    <div class="window-header">
+      <span>🖼️ Creación de contenido</span>
+      <button onclick="closeWindows()">×</button>
+    </div>
+    <div class="window-content">
+      <h2>Contenido digital</h2>
+      <p>Diseño de publicaciones, reels, carruseles y piezas visuales.</p>
+    </div>
+  </section>
+
+  <section class="window" id="strategy">
+    <div class="window-header">
+      <span>📊 Estrategias</span>
+      <button onclick="closeWindows()">×</button>
+    </div>
+    <div class="window-content">
+      <h2>Marketing y comunicación</h2>
+      <p>Planificación de contenidos, campañas y estrategias digitales.</p>
+    </div>
+  </section>
+
+  <section class="window" id="photo">
+    <div class="window-header">
+      <span>📷 Fotografía</span>
+      <button onclick="closeWindows()">×</button>
+    </div>
+    <div class="window-content">
+      <h2>Mi mirada visual</h2>
+      <p>Una galería para mostrar fotografías y trabajos visuales.</p>
+    </div>
+  </section>
+
+  <section class="window" id="contact">
+    <div class="window-header">
+      <span>✉️ Contacto</span>
+      <button onclick="closeWindows()">×</button>
+    </div>
+    <div class="window-content">
+      <h2>Conversemos</h2>
+      <p>¿Tienes un proyecto o una idea?</p>
+      <p>Pronto agregaremos aquí tus datos de contacto y redes profesionales.</p>
+    </div>
+  </section>
+
+  <footer class="taskbar">
+    <div class="start">✦ JAVIERA'S DESKTOP</div>
+    <div>Comunicación · Creatividad · Marketing</div>
+  </footer>
+
+  <script>
+    function openWindow(id) {
+      closeWindows();
+      document.getElementById(id).style.display = "block";
+    }
+
+    function closeWindows() {
+      document.querySelectorAll(".window").forEach(function(window) {
+        window.style.display = "none";
+      });
+    }
+  </script>
+
+</body>
+</html>
