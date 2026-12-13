@@ -102,24 +102,10 @@
     }
 
     @keyframes impulsoEntrada {
-      0% {
-        transform: scale(1) rotate(0);
-        letter-spacing: -7px;
-      }
-
-      35% {
-        transform: scale(1.13) rotate(-4deg);
-        color: #bd7189;
-      }
-
-      70% {
-        transform: scale(.92) rotate(3deg);
-      }
-
-      100% {
-        transform: scale(1.18) rotate(-2deg);
-        opacity: 0;
-      }
+      0%   { transform: scale(1) rotate(0); letter-spacing: -7px; }
+      35%  { transform: scale(1.13) rotate(-4deg); color: #bd7189; }
+      70%  { transform: scale(.92) rotate(3deg); }
+      100% { transform: scale(1.18) rotate(-2deg); opacity: 0; }
     }
 
     .titulo-principal span {
@@ -132,6 +118,10 @@
       font-size: 18px;
       line-height: 1.7;
       color: #77716d;
+    }
+
+    @keyframes latido {
+      50% { opacity: .35; }
     }
 
     .decoracion {
@@ -163,9 +153,7 @@
     }
 
     @keyframes flotar {
-      50% {
-        transform: translateY(-18px) rotate(12deg);
-      }
+      50% { transform: translateY(-18px) rotate(12deg); }
     }
 
     /* ESCRITORIO */
@@ -183,15 +171,8 @@
     }
 
     @keyframes aparecer {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .barra-superior {
@@ -328,47 +309,13 @@
       font-weight: 600;
     }
 
-    .carpeta-1 {
-      top: 5%;
-      left: 5%;
-      --color: #f0c96f;
-    }
-
-    .carpeta-2 {
-      top: 17%;
-      left: 31%;
-      --color: #e9a0b4;
-    }
-
-    .carpeta-3 {
-      top: 4%;
-      right: 7%;
-      --color: #b9c9ad;
-    }
-
-    .carpeta-4 {
-      top: 55%;
-      left: 13%;
-      --color: #c8b9df;
-    }
-
-    .carpeta-5 {
-      top: 55%;
-      left: 42%;
-      --color: #a9c9df;
-    }
-
-    .carpeta-6 {
-      top: 20%;
-      right: 28%;
-      --color: #f1d9a5;
-    }
-
-    .carpeta-7 {
-      top: 48%;
-      right: 5%;
-      --color: #efb77d;
-    }
+    .carpeta-1 { top: 5%; left: 5%; --color: #f0c96f; }
+    .carpeta-2 { top: 17%; left: 31%; --color: #e9a0b4; }
+    .carpeta-3 { top: 4%; right: 7%; --color: #b9c9ad; }
+    .carpeta-4 { top: 55%; left: 13%; --color: #c8b9df; }
+    .carpeta-5 { top: 55%; left: 42%; --color: #a9c9df; }
+    .carpeta-6 { top: 20%; right: 28%; --color: #f1d9a5; }
+    .carpeta-7 { top: 48%; right: 5%; --color: #efb77d; }
 
     /* VENTANAS */
 
@@ -398,15 +345,8 @@
     }
 
     @keyframes abrir {
-      from {
-        opacity: 0;
-        transform: scale(.85) translateY(20px);
-      }
-
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      from { opacity: 0; transform: scale(.85) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .encabezado-ventana {
@@ -488,6 +428,93 @@
       color: white;
     }
 
+    /* MARCAS Y CURRÍCULUM */
+
+    .marcas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .marca-card {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid #e9e2dc;
+      border-radius: 12px;
+      background: linear-gradient(135deg,#fffaf0,#f8edf0);
+      overflow-wrap: anywhere;
+    }
+
+    .marca-destello {
+      color: #b47c43;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .nota-marcas {
+      font-size: 13px;
+      color: #817a73;
+    }
+
+    .cv-visor {
+      width: 100%;
+      height: min(70vh,760px);
+      min-height: 480px;
+      margin: 22px 0;
+      border: 1px solid #e2d9d1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f1efec;
+    }
+
+    .cv-visor iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: white;
+    }
+
+    .boton-enlace {
+      display: inline-block;
+      background: #f5dc83;
+      color: #252321;
+      padding: 12px 18px;
+      text-decoration: none;
+      margin: 8px 8px 8px 0;
+    }
+
+    .boton-secundario {
+      background: transparent;
+      border: 1px solid #292622;
+    }
+
+    .redes-lista {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .red-social {
+      background: #f4eee8;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .red-social span {
+      color: #77716d;
+      font-size: 13px;
+    }
+
     /* ADAPTACIÓN A CELULARES */
 
     @media (max-width: 650px) {
@@ -511,40 +538,13 @@
         width: 100px;
       }
 
-      .carpeta-1 {
-        top: 2%;
-        left: 2%;
-      }
-
-      .carpeta-2 {
-        top: 19%;
-        left: 52%;
-      }
-
-      .carpeta-3 {
-        top: 37%;
-        right: 2%;
-      }
-
-      .carpeta-4 {
-        top: 42%;
-        left: 2%;
-      }
-
-      .carpeta-5 {
-        top: 61%;
-        left: 48%;
-      }
-
-      .carpeta-6 {
-        top: 4%;
-        right: 2%;
-      }
-
-      .carpeta-7 {
-        top: 78%;
-        right: 4%;
-      }
+      .carpeta-1 { top: 2%; left: 2%; }
+      .carpeta-2 { top: 19%; left: 52%; }
+      .carpeta-3 { top: 37%; right: 2%; }
+      .carpeta-4 { top: 42%; left: 2%; }
+      .carpeta-5 { top: 61%; left: 48%; }
+      .carpeta-6 { top: 4%; right: 2%; }
+      .carpeta-7 { top: 78%; right: 4%; }
 
       .nota {
         margin: 22px auto 25px;
@@ -563,6 +563,16 @@
       .contenido-ventana {
         padding: 23px;
       }
+
+      .marcas-grid,
+      .redes-lista {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-visor {
+        min-height: 420px;
+        height: 65vh;
+      }
     }
   </style>
 </head>
@@ -572,33 +582,17 @@
   <!-- PORTADA DE ENTRADA -->
 
   <section class="portada" id="portada">
-
     <div class="decoracion estrella">✳</div>
     <div class="decoracion flor">✿</div>
     <div class="decoracion circulo">✦</div>
 
     <div class="presentacion">
-
       <p class="saludo">¡Hola, bienvenida/o!</p>
-
-      <h1 class="titulo-principal">
-        Espero que disfrutes viendo mi portafolio.
-      </h1>
-
-      <p class="subtitulo">
-        Un espacio para compartir algunas ideas, proyectos y experiencias.
-      </p>
-
-      <button
-        class="boton-entrada"
-        id="botonEntrada"
-        onclick="entrarAlPortfolio()">
-        ¿Lista/o? ¡Vamos, haz clic aquí!
-      </button>
-
+      <h1 class="titulo-principal">Espero que disfrutes viendo mi portafolio.</h1>
+      <p class="subtitulo">Un espacio para compartir algunas ideas, proyectos y experiencias.</p>
+      <button class="boton-entrada" id="botonEntrada" onclick="entrarAlPortfolio()">¿Lista/o? ¡Vamos, haz clic aquí!</button>
     </div>
   </section>
-
 
   <!-- ESCRITORIO PRINCIPAL -->
 
@@ -609,507 +603,325 @@
       <span>Comunicación · Creatividad · Marketing</span>
     </header>
 
-
     <section class="mensaje-escritorio">
-
       <h2>Un recorrido por algunas de mis historias.</h2>
-
-      <p>
-        Proyectos, ideas y experiencias que hoy quiero compartir contigo.
-      </p>
-
+      <p>Proyectos, ideas y experiencias que hoy quiero compartir contigo.</p>
     </section>
 
-
-    <!-- NOTA PERSONAL -->
-
     <aside class="nota">
-
       <strong>✦ MI FORMA DE TRABAJAR</strong>
-
-      <p class="no-hago">
-        Solo publico en redes sociales.
-      </p>
-
-      <p class="no-hago">
-        Creo contenido sin una estrategia.
-      </p>
-
+      <p class="no-hago">Solo publico en redes sociales.</p>
+      <p class="no-hago">Creo contenido sin una estrategia.</p>
       <div class="separador-nota"></div>
-
       <strong>Lo que SÍ hago:</strong>
-
       <ul>
         <li>Conecto ideas y personas.</li>
         <li>Desarrollo estrategias de comunicación.</li>
         <li>Creo historias y contenido con propósito.</li>
         <li>Acompaño proyectos para llevarlos más lejos.</li>
       </ul>
-
     </aside>
-
-
-    <!-- CARPETAS INTERACTIVAS -->
 
     <section class="zona-carpetas">
 
-      <button
-        class="carpeta carpeta-1"
-        onclick="abrirVentana('trayectoria')">
-
+      <button class="carpeta carpeta-1" onclick="abrirVentana('trayectoria')">
         <div class="icono-carpeta"></div>
         <span class="nombre-carpeta">Mi historia</span>
-
       </button>
 
-
-      <button
-        class="carpeta carpeta-2"
-        onclick="abrirVentana('proyectos')">
-
+      <button class="carpeta carpeta-2" onclick="abrirVentana('proyectos')">
         <div class="icono-carpeta"></div>
         <span class="nombre-carpeta">Marcas e ideas</span>
-
       </button>
 
-
-      <button
-        class="carpeta carpeta-3"
-        onclick="abrirVentana('contenido')">
-
+      <button class="carpeta carpeta-3" onclick="abrirVentana('contenido')">
         <div class="icono-carpeta"></div>
         <span class="nombre-carpeta">Redes en movimiento</span>
-
       </button>
 
-
-      <button
-        class="carpeta carpeta-4"
-        onclick="abrirVentana('camara')">
-
+      <button class="carpeta carpeta-4" onclick="abrirVentana('camara')">
         <div class="icono-carpeta"></div>
         <span class="nombre-carpeta">Cámara en mano</span>
-
       </button>
 
-
-      <button
-        class="carpeta carpeta-5"
-        onclick="abrirVentana('neutraxpet')">
-
+      <button class="carpeta carpeta-5" onclick="abrirVentana('neutraxpet')">
         <div class="icono-carpeta"></div>
-        <span class="nombre-carpeta">Ideas que se hacen realidad</span>
-
+        <span class="nombre-carpeta">¡Un proyecto regalón!</span>
       </button>
 
-
-      <button
-        class="carpeta carpeta-6"
-        onclick="abrirVentana('curriculum')">
-
+      <button class="carpeta carpeta-6" onclick="abrirVentana('curriculum')">
         <div class="icono-carpeta"></div>
         <span class="nombre-carpeta">Mi currículum</span>
-
       </button>
 
-
-      <button
-        class="carpeta carpeta-7"
-        onclick="abrirVentana('contacto')">
-
+      <button class="carpeta carpeta-7" onclick="abrirVentana('contacto')">
         <div class="icono-carpeta"></div>
         <span class="nombre-carpeta">¿Conectamos?</span>
-
       </button>
 
     </section>
-
   </main>
-
 
   <!-- VENTANAS DE CONTENIDO -->
 
-  <div
-    class="fondo-modal"
-    id="modal"
-    onclick="cerrarSiFondo(event)">
-
+  <div class="fondo-modal" id="modal" onclick="cerrarSiFondo(event)">
     <section class="ventana">
-
       <header class="encabezado-ventana">
-
         <h3 id="tituloVentana">Mi espacio creativo</h3>
-
-        <button
-          class="cerrar"
-          onclick="cerrarVentana()">
-          ×
-        </button>
-
+        <button class="cerrar" onclick="cerrarVentana()">×</button>
       </header>
-
-      <div
-        class="contenido-ventana"
-        id="contenidoVentana">
-      </div>
-
+      <div class="contenido-ventana" id="contenidoVentana"></div>
     </section>
-
   </div>
-
 
   <!-- PIE DE PÁGINA -->
 
   <footer class="pie">
-
     <span>✳ UN RECORRIDO POR MI MUNDO CREATIVO</span>
-
-    <button
-      class="volver"
-      onclick="volverAlInicio()">
-      Volver arriba ↑
-    </button>
-
+    <button class="volver" onclick="volverAlInicio()">Volver arriba ↑</button>
   </footer>
 
-
-  <!-- CONTENIDOS DE LAS CARPETAS -->
-
   <script>
-
     const contenidos = {
 
+      /* 01. MI HISTORIA */
+
       trayectoria: {
-
         titulo: "01. Mi historia",
-
         html: `
-
           <h2>¡Hola! Soy Javiera 👋</h2>
-
-          <p>
-            ¡Qué alegría que estés aquí! Me encanta que te hayas dado una vuelta por este espacio. Quiero que disfrutes el recorrido, te sientas cómodo/a y conozcas un poquito más de mí, de mis ideas y de todo lo que he ido construyendo.
-          </p>
+          <p>¡Qué alegría que estés aquí! Me encanta que te hayas dado una vuelta por este espacio. Quiero que disfrutes el recorrido, te sientas cómodo/a y conozcas un poquito más de mí, de mis ideas y de todo lo que he ido construyendo.</p>
 
           <h2>¿Comenzamos desde el principio?</h2>
+          <p>Viajemos a 2016. Ese año comencé a estudiar Relaciones Públicas. ¡Qué linda profesión elegí! Me enamoré de la comunicación, de conectar personas, crear ideas y descubrir todo lo que se puede lograr cuando las cosas se hacen con propósito.</p>
 
-          <p>
-            Viajemos a 2016. Ese año comencé a estudiar Relaciones Públicas. ¡Qué linda profesión elegí! Me enamoré de la comunicación, de conectar personas, crear ideas y descubrir todo lo que se puede lograr cuando las cosas se hacen con propósito.
-          </p>
+          <p>Entre estudios, trabajo y muchas ideas, llegó 2018… ¡y nació Instases!</p>
 
-          <p>
-            Entre estudios, trabajo y muchas ideas, llegó 2018… ¡y nació Instases!
-          </p>
-
-          <p>
-            ¿De dónde salió ese nombre? ¡De juntar palabras! 😂 Siempre estaba haciendo asesorías, muchas veces instantáneas, así que un día uní: INST — de instantáneas / ASES — de asesorías. ¡Y boom! Nació Instases: Asesorías Instantáneas.
-          </p>
+          <p>¿De dónde salió ese nombre? ¡De juntar palabras! 😂 Siempre estaba haciendo asesorías, muchas veces instantáneas, así que un día uní: INST — de instantáneas / ASES — de asesorías. ¡Y boom! Nació Instases: Asesorías Instantáneas.</p>
 
           <h2>Y desde entonces… ¡cuántas vueltas ha dado este camino!</h2>
+          <p>Instases seguía creciendo, pero yo también tenía muchas ganas de explorar, aprender y vivir nuevas experiencias. ¡Y vaya que las tuve!</p>
 
-          <p>
-            Instases seguía creciendo, pero yo también tenía muchas ganas de explorar, aprender y vivir nuevas experiencias. ¡Y vaya que las tuve!
-          </p>
+          <p>Pasé por agencias de marketing como Menfis, donde coordiné equipos y estrategias para distintos clientes, y por Marketing Med, gestionando varias marcas al mismo tiempo.</p>
 
-          <p>
-            Pasé por agencias de marketing como Menfis, donde coordiné equipos y estrategias para distintos clientes, y por Marketing Med, gestionando varias marcas al mismo tiempo.
-          </p>
+          <p>También conocí el mundo político, trabajé en paralelo con una fundación, Misión Activa, y me involucré en proyectos educativos y tecnológicos.</p>
 
-          <p>
-            También conocí el mundo político, trabajé en paralelo con una fundación, Misión Activa, y me involucré en proyectos educativos y tecnológicos.
-          </p>
-
-          <p>
-            Entre reuniones, ideas, equipos y nuevos desafíos, fui descubriendo que la comunicación tiene muchísimas formas de hacerse presente. ¡Y cada experiencia me dejó algo nuevo!
-          </p>
+          <p>Entre reuniones, ideas, equipos y nuevos desafíos, fui descubriendo que la comunicación tiene muchísimas formas de hacerse presente. ¡Y cada experiencia me dejó algo nuevo!</p>
 
           <h2>¿Y qué pasó en 2026?</h2>
+          <p>Sentí que era momento de dar un nuevo paso: apostar con más fuerza por Instases, dedicarle energía a lo que comenzó como una idea y seguir construyendo mi propio camino.</p>
 
-          <p>
-            Sentí que era momento de dar un nuevo paso: apostar con más fuerza por Instases, dedicarle energía a lo que comenzó como una idea y seguir construyendo mi propio camino.
-          </p>
+          <p>¿La meta? Seguir creciendo, conocer personas, crear alianzas y acompañar proyectos que tengan ganas de llegar más lejos.</p>
 
-          <p>
-            ¿La meta? Seguir creciendo, conocer personas, crear alianzas y acompañar proyectos que tengan ganas de llegar más lejos.
-          </p>
-
-          <p>
-            <strong>
-              Porque las buenas ideas crecen mucho más cuando se conectan. 💚
-            </strong>
-          </p>
-
+          <p><strong>Porque las buenas ideas crecen mucho más cuando se conectan. 💚</strong></p>
         `
       },
 
+      /* 02. MARCAS E IDEAS */
 
       proyectos: {
-
         titulo: "02. Marcas e ideas",
-
         html: `
+          <h2>¿Tienes una idea, un negocio o un proyecto entre manos?</h2>
+          <p>¿No sabes cómo darle forma, comunicarlo o hacerlo crecer?</p>
+          <p>¡Entonces quizás tenemos algo en común!</p>
 
-          <h2>
-            ¿Tienes una idea, un negocio o un proyecto entre manos?
-          </h2>
+          <p>Desde Instases me encanta conectar con personas, ideas y proyectos. Te invito a descubrir qué podemos hacer, cómo puedo ayudarte y todo lo que podemos crear en conjunto.</p>
 
-          <p>
-            ¿No sabes cómo darle forma, comunicarlo o hacerlo crecer?
-          </p>
+          <h2 style="margin-top:30px;">Marcas y proyectos que han conectado con Instases</h2>
 
-          <p>
-            ¡Entonces quizás tenemos algo en común!
-          </p>
+          <p>A lo largo de este camino he tenido la oportunidad de trabajar junto a distintas marcas, emprendimientos y organizaciones. Cada una tiene su propia historia, sus desafíos y una forma única de comunicar.</p>
 
-          <p>
-            Desde Instases me encanta conectar con personas, ideas y proyectos. Te invito a descubrir qué podemos hacer, cómo puedo ayudarte y todo lo que podemos crear en conjunto.
-          </p>
+          <div class="marcas-grid">
+            <div class="marca-card">
+              <span class="marca-destello">✳</span>
+              <strong>@tamaracorreaoficial</strong>
+            </div>
 
-          <p>
-            <strong>
-              ¡Quién sabe! Quizás esta sea nuestra próxima buena conexión. 💚
-            </strong>
-          </p>
+            <div class="marca-card">
+              <span class="marca-destello">✳</span>
+              <strong>@tejidos.ivonne.borquez</strong>
+            </div>
 
+            <div class="marca-card">
+              <span class="marca-destello">✳</span>
+              <strong>@neutraxpet</strong>
+            </div>
+
+            <div class="marca-card">
+              <span class="marca-destello">✳</span>
+              <strong>@macarenalips.studio</strong>
+            </div>
+
+            <div class="marca-card">
+              <span class="marca-destello">✳</span>
+              <strong>@organicoholistico</strong>
+            </div>
+
+            <div class="marca-card">
+              <span class="marca-destello">✳</span>
+              <strong>@misionactiva</strong>
+            </div>
+          </div>
+
+          <p class="nota-marcas">Una selección de colaboraciones y experiencias de trabajo. Cada proyecto ha tenido objetivos y necesidades diferentes.</p>
+
+          <p><strong>¡Quién sabe! Quizás esta sea nuestra próxima buena conexión. 💚</strong></p>
         `
       },
 
+      /* 03. REDES EN MOVIMIENTO */
 
       contenido: {
-
         titulo: "03. Redes en movimiento",
-
         html: `
+          <h2>¿Qué pasa cuando una marca tiene mucho que contar, pero no sabe cómo hacerlo?</h2>
 
-          <h2>
-            ¿Qué pasa cuando una marca tiene mucho que contar, pero no sabe cómo hacerlo?
-          </h2>
+          <p>¡Ahí comienza el desafío!</p>
 
-          <p>
-            ¡Ahí comienza el desafío!
-          </p>
+          <p>Me gusta descubrir qué hace especial a cada marca y encontrar la manera de llevarlo a sus redes sociales.</p>
 
-          <p>
-            Me gusta descubrir qué hace especial a cada marca y encontrar la manera de llevarlo a sus redes sociales.
-          </p>
-
-          <p>
-            He creado contenidos, gestionado comunidades, planificado publicaciones y desarrollado estrategias para diferentes marcas y públicos.
-          </p>
+          <p>He creado contenidos, gestionado comunidades, planificado publicaciones y desarrollado estrategias para diferentes marcas y públicos.</p>
 
           <h2>¿Y la experiencia?</h2>
 
-          <p>
-            En Agencia Menfis participé en estrategias de comunicación digital para 30 clientes, coordinando un equipo de 7 personas.
-          </p>
+          <p>En Agencia Menfis participé en estrategias de comunicación digital para 30 clientes, coordinando un equipo de 7 personas.</p>
 
-          <p>
-            En Marketing Med llegué a gestionar hasta 10 cuentas simultáneamente, creando copys y coordinando contenidos visuales.
-          </p>
+          <p>En Marketing Med llegué a gestionar hasta 10 cuentas simultáneamente, creando copys y coordinando contenidos visuales.</p>
 
-          <p>
-            <strong>
-              Porque publicar por publicar no es la idea. ¡Cada contenido tiene algo que comunicar!
-            </strong>
-          </p>
-
+          <p><strong>Porque publicar por publicar no es la idea. ¡Cada contenido tiene algo que comunicar!</strong></p>
         `
       },
 
+      /* 04. CÁMARA EN MANO */
 
       camara: {
-
         titulo: "04. Cámara en mano",
-
         html: `
+          <h2>¿Quién dijo que necesitas un gran equipo para capturar una gran idea?</h2>
 
-          <h2>
-            ¿Quién dijo que necesitas un gran equipo para capturar una gran idea?
-          </h2>
+          <p>Muchas veces, el mejor contenido aparece cuando menos lo esperas: un momento, un detalle, una experiencia o una historia que merece ser contada.</p>
 
-          <p>
-            Muchas veces, el mejor contenido aparece cuando menos lo esperas: un momento, un detalle, una experiencia o una historia que merece ser contada.
-          </p>
+          <p>Me gusta observar, encontrar esos pequeños detalles y convertirlos en fotografías y videos que transmitan la esencia de cada marca.</p>
 
-          <p>
-            Me gusta observar, encontrar esos pequeños detalles y convertirlos en fotografías y videos que transmitan la esencia de cada marca.
-          </p>
-
-          <p>
-            <strong>
-              Porque a veces, solo necesitas mirar desde otra perspectiva. 📸
-            </strong>
-          </p>
-
+          <p><strong>Porque a veces, solo necesitas mirar desde otra perspectiva. 📸</strong></p>
         `
       },
 
+      /* 05. UN PROYECTO REGALÓN */
 
       neutraxpet: {
-
-        titulo: "05. Ideas que se hacen realidad",
-
+        titulo: "05. ¡Un proyecto regalón!",
         html: `
+          <h2>¿Y si una idea pudiera convertirse en algo más?</h2>
 
-          <h2>
-            ¿Y si una idea pudiera convertirse en algo más?
-          </h2>
+          <h3 style="font-family:Georgia,serif;font-size:25px;font-weight:normal;color:#b47c43;margin:0 0 12px;">¡Quédate! ✨</h3>
 
-          <h3 style="
-            font-family:Georgia,serif;
-            font-size:25px;
-            font-weight:normal;
-            color:#b47c43;
-            margin:0 0 12px;
-          ">
-            ¡Quédate! ✨
-          </h3>
+          <p>Te contaré sobre NeutraxPet, un proyecto que tuve la oportunidad de acompañar y que sigue creciendo, sumando nuevos desafíos y oportunidades.</p>
 
-          <p>
-            Te contaré sobre NeutraxPet, un proyecto que tuve la oportunidad de acompañar y que sigue creciendo, sumando nuevos desafíos y oportunidades.
-          </p>
+          <p><strong>Y así comienza esta historia...</strong></p>
 
-          <p>
-            <strong>Y así comienza esta historia...</strong>
-          </p>
+          <p>Todo comenzó en junio, a partir de una conversación y un primer acuerdo para trabajar en las redes sociales de NeutraxPet.</p>
 
-          <p>
-            Todo comenzó en junio, a partir de una conversación y un primer acuerdo para trabajar en las redes sociales de NeutraxPet.
-          </p>
+          <p>Pero bastaron unos días para descubrir que el desafío iba mucho más allá de publicar contenido. Había que escuchar, tomar nota, ordenar ideas, aterrizar conceptos y acompañar el crecimiento de un proyecto que recién comenzaba a tomar forma.</p>
 
-          <p>
-            Pero bastaron unos días para descubrir que el desafío iba mucho más allá de publicar contenido. Había que escuchar, tomar nota, ordenar ideas, aterrizar conceptos y acompañar el crecimiento de un proyecto que recién comenzaba a tomar forma.
-          </p>
+          <p>Durante seis meses participé en distintas etapas: acompañé capacitaciones, apoyé las gestiones de marca y patente ante INAPI, participé en ETMday, coordiné registros audiovisuales con tutores y sus experiencias, y estuve presente en activaciones comerciales.</p>
 
-          <p>
-            Durante seis meses participé en distintas etapas: acompañé capacitaciones, apoyé las gestiones de marca y patente ante INAPI, participé en ETMday, coordiné registros audiovisuales con tutores y sus experiencias, y estuve presente en activaciones comerciales.
-          </p>
-
-          <p>
-            También acompañé al equipo en terreno, en la primera ferretería donde comenzó la venta del producto: Ferretería Las Higuerillas, en Maitencillo. Además, realicé el primer contacto y la gestión inicial con una distribuidora en Santiago.
-          </p>
+          <p>También acompañé al equipo en terreno, en la primera ferretería donde comenzó la venta del producto: Ferretería Las Higuerillas, en Maitencillo. Además, realicé el primer contacto y la gestión inicial con una distribuidora en Santiago.</p>
 
           <h2>¿Y qué pasó durante ese proceso?</h2>
 
-          <p>
-            ¡El proyecto comenzó a moverse! Se concretaron las primeras ventas y enviamos NeutraxPet a más de 15 tutores de distintas partes de Chile para que probaran el producto y compartieran sus experiencias en video.
-          </p>
+          <p>¡El proyecto comenzó a moverse! Se concretaron las primeras ventas y enviamos NeutraxPet a más de 15 tutores de distintas partes de Chile para que probaran el producto y compartieran sus experiencias en video.</p>
 
-          <p>
-            Seis meses de mucho movimiento, aprendizajes y crecimiento. Hoy el proyecto tiene nuevos propósitos y busca seguir avanzando hacia mejores oportunidades comerciales.
-          </p>
+          <p>Seis meses de mucho movimiento, aprendizajes y crecimiento. Hoy el proyecto tiene nuevos propósitos y busca seguir avanzando hacia mejores oportunidades comerciales.</p>
 
-          <p>
-            <strong>
-              Porque a veces, comunicar una idea es solo el comienzo de todo lo que puede llegar a ser. ✨
-            </strong>
-          </p>
-
+          <p><strong>Porque a veces, comunicar una idea es solo el comienzo de todo lo que puede llegar a ser. ✨</strong></p>
         `
       },
 
+      /* 06. MI CURRÍCULUM */
 
       curriculum: {
-
         titulo: "06. Mi currículum",
-
         html: `
+          <h2>¿Quieres conocer un poco más de mi recorrido profesional?</h2>
 
-          <h2>
-            ¿Quieres conocer un poco más de mi recorrido profesional?
-          </h2>
+          <p>Aquí puedes revisar mi experiencia, formación y principales áreas de trabajo. ¡Puedes leerlo directamente en esta ventana!</p>
+
+          <div class="cv-visor">
+            <iframe
+              src="documentos/curriculum.pdf#toolbar=1&navpanes=0"
+              title="Currículum de Javiera">
+            </iframe>
+          </div>
 
           <p>
-            Aquí puedes revisar mi currículum y conocer mi experiencia, formación y principales áreas de trabajo.
-          </p>
-
-          <p>
-
             <a
               href="documentos/curriculum.pdf"
               target="_blank"
               rel="noopener"
-              style="
-                display:inline-block;
-                background:#f5dc83;
-                color:#252321;
-                padding:12px 18px;
-                text-decoration:none;
-                margin:8px 8px 8px 0;
-              ">
-              Ver currículum PDF ↗
+              class="boton-enlace">
+              Abrir currículum en otra pestaña ↗
             </a>
 
             <a
               href="documentos/curriculum.pdf"
               download
-              style="
-                display:inline-block;
-                border:1px solid #292622;
-                color:#252321;
-                padding:12px 18px;
-                text-decoration:none;
-                margin:8px 0;
-              ">
+              class="boton-enlace boton-secundario">
               Descargar currículum ↓
             </a>
-
           </p>
-
-          <p style="font-size:13px;color:#817a73;">
-            El archivo PDF debe estar guardado en la carpeta documentos con el nombre curriculum.pdf.
-          </p>
-
         `
       },
 
+      /* 07. ¿CONECTAMOS? */
 
       contacto: {
-
         titulo: "07. ¿Conectamos?",
-
         html: `
+          <h2>¿Tienes una idea dando vueltas? ¿Un negocio que quieres impulsar o un proyecto que necesita una nueva mirada?</h2>
 
-          <h2>
-            ¿Tienes una idea dando vueltas? ¿Un negocio que quieres impulsar o un proyecto que necesita una nueva mirada?
-          </h2>
+          <p>¡Quizás podemos hacer algo interesante en conjunto!</p>
 
-          <p>
-            ¡Quizás podemos hacer algo interesante en conjunto!
-          </p>
+          <p>Me encanta conocer personas, descubrir nuevos desafíos y conectar ideas que puedan transformarse en oportunidades.</p>
 
-          <p>
-            Me encanta conocer personas, descubrir nuevos desafíos y conectar ideas que puedan transformarse en oportunidades.
-          </p>
+          <p>Desde Instases puedo aportar estrategia, comunicación, marketing digital, creación de contenidos y gestión de proyectos.</p>
 
-          <p>
-            Desde Instases puedo aportar estrategia, comunicación, marketing digital, creación de contenidos y gestión de proyectos.
-          </p>
+          <p>No importa si estás comenzando, si buscas posicionar tu marca o si simplemente necesitas ordenar tus ideas.</p>
 
-          <p>
-            No importa si estás comenzando, si buscas posicionar tu marca o si simplemente necesitas ordenar tus ideas.
-          </p>
+          <p><strong>Las buenas conexiones pueden ser el comienzo de grandes proyectos.</strong></p>
 
-          <p>
-            <strong>
-              Las buenas conexiones pueden ser el comienzo de grandes proyectos.
-            </strong>
-          </p>
+          <p>¿Conversamos? ¡La primera conversación es gratis! 💚</p>
 
-          <p>
-            ¿Conversamos? ¡La primera conversación es gratis! 💚
-          </p>
+          <h2 style="margin-top:30px;">¿Seguimos conectados?</h2>
 
+          <p>También puedes encontrarme en redes sociales como <strong>@instases.cl</strong>.</p>
+
+          <div class="redes-lista">
+            <div class="red-social">
+              <strong>Instagram</strong>
+              <span>@instases.cl</span>
+            </div>
+
+            <div class="red-social">
+              <strong>LinkedIn</strong>
+              <span>@instases.cl</span>
+            </div>
+
+            <div class="red-social">
+              <strong>Facebook</strong>
+              <span>@instases.cl</span>
+            </div>
+          </div>
+
+          <p class="nota-marcas">Pronto agregaré aquí los enlaces directos a cada perfil.</p>
         `
       }
-
     };
 
-
-    /* ABRIR PORTAFOLIO */
+    /* FUNCIONES DE NAVEGACIÓN */
 
     function entrarAlPortfolio() {
-
       const boton = document.getElementById("botonEntrada");
       const portada = document.getElementById("portada");
       const escritorio = document.getElementById("escritorio");
@@ -1119,89 +931,44 @@
       boton.classList.add("animar");
 
       window.setTimeout(() => {
-
         portada.style.display = "none";
         escritorio.classList.add("activo");
-
-        window.scrollTo({
-          top: 0,
-          behavior: "instant"
-        });
-
+        window.scrollTo({ top: 0, behavior: "instant" });
       }, 820);
-
     }
 
-
-    /* ABRIR CARPETAS */
-
     function abrirVentana(seccion) {
-
       const contenido = contenidos[seccion];
 
       if (!contenido) return;
 
-      document.getElementById("tituloVentana").textContent =
-        contenido.titulo;
-
-      document.getElementById("contenidoVentana").innerHTML =
-        contenido.html;
-
+      document.getElementById("tituloVentana").textContent = contenido.titulo;
+      document.getElementById("contenidoVentana").innerHTML = contenido.html;
       document.getElementById("modal").classList.add("abierto");
-
     }
-
-
-    /* CERRAR VENTANAS */
 
     function cerrarVentana() {
-
       document.getElementById("modal").classList.remove("abierto");
-
     }
 
-
     function cerrarSiFondo(event) {
-
       if (event.target.id === "modal") {
         cerrarVentana();
       }
-
     }
-
-
-    /* VOLVER AL INICIO */
 
     function volverAlInicio() {
-
       cerrarVentana();
-
       document.getElementById("escritorio").classList.remove("activo");
-
       document.getElementById("portada").style.display = "flex";
-
-      const boton = document.getElementById("botonEntrada");
-
-      boton.classList.remove("animar");
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-
-    /* CERRAR CON TECLA ESC */
-
     document.addEventListener("keydown", function(event) {
-
       if (event.key === "Escape") {
         cerrarVentana();
       }
-
     });
-
   </script>
 
 </body>
