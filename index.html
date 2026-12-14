@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -195,6 +194,11 @@
     .foto-proyecto { margin:0; overflow:hidden; border:1px solid #e9e2dc; border-radius:12px; background:#f8f4ef; }
     .foto-proyecto img { display:block; width:100%; height:260px; object-fit:cover; }
     .foto-proyecto figcaption { padding:10px 12px; color:#625d58; font-size:13px; line-height:1.45; }
+
+    .foto-javiera {
+      display:block; width:min(190px,55%); max-height:240px; height:auto;
+      object-fit:cover; margin:0 auto 18px; border-radius:12px;
+    }
     .logo-instases { display:block; width:min(190px,55%); height:auto; object-fit:contain; margin:22px auto; }
 
     @media (max-width:650px) {
@@ -287,23 +291,27 @@
         titulo:"01. Mi historia",
         html:`
           <h2>¡Hola! Soy Javiera 👋</h2>
+          <img class="foto-javiera" src="im%C3%A1genes/Javiera-01.jpeg" alt="Fotografía de Javiera" loading="lazy">
           <img class="logo-instases" src="im%C3%A1genes/logo-instases.png" alt="Logo de Instases" loading="lazy">
-          <p>¡Qué alegría que estés aquí! Me encanta que te hayas dado una vuelta por este espacio. Quiero que disfrutes el recorrido, te sientas cómodo/a y conozcas un poquito más de mí, de mis ideas y de todo lo que he ido construyendo.</p>
+
           <h2>¿Comenzamos desde el principio?</h2>
           <p>Viajemos a 2016. Ese año comencé a estudiar Relaciones Públicas. ¡Qué linda profesión elegí! Me enamoré de la comunicación, de conectar personas, crear ideas y descubrir todo lo que se puede lograr cuando las cosas se hacen con propósito.</p>
           <p>Entre estudios, trabajo y muchas ideas, llegó 2018… ¡y nació Instases!</p>
-          <p>¿De dónde salió ese nombre? ¡De juntar palabras! 😂 Siempre estaba haciendo asesorías, muchas veces instantáneas, así que un día uní: INST — de instantáneas / ASES — de asesorías. ¡Y boom! Nació Instases: Asesorías Instantáneas.</p>
+          <p>¿De dónde salió ese nombre? ¡De juntar palabras! 😂 Siempre estaba haciendo asesorías, muchas veces instantáneas, así que un día uní INST, de instantáneas, con ASES, de asesorías. ¡Y boom! Nació Instases: Asesorías Instantáneas.</p>
+
           <h2>Y desde entonces… ¡cuántas vueltas ha dado este camino!</h2>
           <p>Instases seguía creciendo, pero yo también tenía muchas ganas de explorar, aprender y vivir nuevas experiencias. ¡Y vaya que las tuve!</p>
-          <p>Pasé por agencias de marketing como Menfis, donde coordiné equipos y estrategias para distintos clientes, y por Marketing Med, gestionando varias marcas al mismo tiempo.</p>
-          <p>También conocí el mundo político, trabajé en paralelo con una fundación, Misión Activa, y me involucré en proyectos educativos y tecnológicos.</p>
+          <p>Pasé por agencias de marketing como Menfis, donde coordiné equipos y estrategias para distintos clientes, y por Marketing Med, donde gestioné varias marcas al mismo tiempo.</p>
+          <p>También conocí el mundo político, trabajé en paralelo con la fundación Misión Activa y me involucré en proyectos educativos y tecnológicos.</p>
           <p>Entre reuniones, ideas, equipos y nuevos desafíos, fui descubriendo que la comunicación tiene muchísimas formas de hacerse presente. ¡Y cada experiencia me dejó algo nuevo!</p>
+
           <h2>¿Y qué pasó en 2026?</h2>
           <p>Sentí que era momento de dar un nuevo paso: apostar con más fuerza por Instases, dedicarle energía a lo que comenzó como una idea y seguir construyendo mi propio camino.</p>
           <p>¿La meta? Seguir creciendo, conocer personas, crear alianzas y acompañar proyectos que tengan ganas de llegar más lejos.</p>
           <p><strong>Porque las buenas ideas crecen mucho más cuando se conectan. 💚</strong></p>
         `
       },
+
       proyectos: {
         titulo:"02. Marcas e ideas",
         html:`
@@ -325,6 +333,7 @@
           <p><strong>¡Quién sabe! Quizás esta sea nuestra próxima buena conexión. 💚</strong></p>
         `
       },
+
       contenido: {
         titulo:"03. Redes en movimiento",
         html:`
@@ -338,6 +347,7 @@
           <p><strong>Porque publicar por publicar no es la idea. ¡Cada contenido tiene algo que comunicar!</strong></p>
         `
       },
+
       camara: {
         titulo:"04. Cámara en mano",
         html:`
@@ -356,6 +366,7 @@
           <p><strong>Porque a veces, solo necesitas mirar desde otra perspectiva. 📸</strong></p>
         `
       },
+
       neutraxpet: {
         titulo:"05. ¡Un proyecto regalón!",
         html:`
@@ -371,13 +382,14 @@
           <p>¡El proyecto comenzó a moverse! Se concretaron las primeras ventas y enviamos NeutraxPet a más de 15 tutores de distintas partes de Chile para que probaran el producto y compartieran sus experiencias en video.</p>
           <p>Seis meses de mucho movimiento, aprendizajes y crecimiento. Hoy el proyecto tiene nuevos propósitos y busca seguir avanzando hacia mejores oportunidades comerciales.</p>
           <div class="galeria-fotos">
-            <figure class="foto-proyecto"><img src="im%C3%A1genes/neutraxpet-02-jpeg.jpeg" alt="Registro del proyecto NeutraxPet" loading="lazy"><figcaption>NeutraxPet · Desarrollo del proyecto.</figcaption></figure>
-            <figure class="foto-proyecto"><img src="im%C3%A1genes/neutraxpet-03-jpeg.jpeg" alt="Registro de una experiencia de NeutraxPet" loading="lazy"><figcaption>NeutraxPet · Experiencias y trabajo en terreno.</figcaption></figure>
-            <figure class="foto-proyecto"><img src="im%C3%A1genes/neutraxpet-04-jpeg.jpeg" alt="Capacitación del proyecto NeutraxPet" loading="lazy"><figcaption>NeutraxPet · Capacitación.</figcaption></figure>
+            <figure class="foto-proyecto"><img src="im%C3%A1genes/neutraxpet-02.jpeg.jpeg" alt="Registro del proyecto NeutraxPet" loading="lazy"><figcaption>NeutraxPet · Desarrollo del proyecto.</figcaption></figure>
+            <figure class="foto-proyecto"><img src="im%C3%A1genes/neutraxpet-03.jpeg.jpeg" alt="Registro de una experiencia de NeutraxPet" loading="lazy"><figcaption>NeutraxPet · Experiencias y trabajo en terreno.</figcaption></figure>
+            <figure class="foto-proyecto"><img src="im%C3%A1genes/neutraxpet-04.jpeg.jpeg" alt="Capacitación del proyecto NeutraxPet" loading="lazy"><figcaption>NeutraxPet · Capacitación.</figcaption></figure>
           </div>
           <p><strong>Porque a veces, comunicar una idea es solo el comienzo de todo lo que puede llegar a ser. ✨</strong></p>
         `
       },
+
       curriculum: {
         titulo:"06. Mi currículum",
         html:`
@@ -388,6 +400,7 @@
           <a href="documentos/curriculum.pdf" download class="boton-enlace boton-secundario">Descargar currículum ↓</a></p>
         `
       },
+
       contacto: {
         titulo:"07. ¿Conectamos?",
         html:`
